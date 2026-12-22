@@ -1,0 +1,404 @@
+/* La portada: el buscador. Sigue el tema del sistema (tokens semánticos de la base); la cabecera
+   lleva el azul del club. Móvil primero; la lista pasa a 2 y 3 columnas por el ancho de .portada. */
+:root {
+  --portada-ancho-hasta: 72rem;
+  --portada-escudo-ancho: 6rem;
+  --portada-escudo-ancho-ancha: 9rem;
+  --portada-cabecera-columnas-ancha: minmax(0, 1fr) minmax(0, 1.1fr);
+  --portada-cabecera-fondo: var(--brand-primary);
+  --portada-cabecera-texto: var(--brand-on-primary);
+  --portada-cabecera-suave: color-mix(in oklab, var(--brand-on-primary) 80%, var(--brand-primary));
+  --portada-titulo-texto: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --portada-control-alto: 2.75rem;
+  --portada-icono-lado: 1.25rem;
+  --persona-equipo-azul: color-mix(in oklab, var(--brand-primary) 25%, var(--info-solid));
+  --persona-equipo-fondo: color-mix(in oklab, var(--persona-equipo-azul) 22%, var(--surface-raised));
+  --persona-equipo-fondo-hover: color-mix(in oklab, var(--persona-equipo-azul) 32%, var(--surface-raised));
+  --persona-equipo-borde: color-mix(in oklab, var(--persona-equipo-azul) 60%, var(--surface-raised));
+  --persona-jugador-fondo: color-mix(in oklab, var(--brand-secondary) 16%, var(--surface-raised));
+  --persona-jugador-fondo-hover: color-mix(in oklab, var(--brand-secondary) 24%, var(--surface-raised));
+  --persona-jugador-borde: color-mix(in oklab, var(--brand-secondary) 55%, var(--surface-raised));
+}
+
+.pagina-portada {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.portada {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--sp-16px);
+  max-inline-size: var(--portada-ancho-hasta);
+  margin: 0 auto;
+  padding: 0 0 var(--sp-40px);
+}
+
+/* La cabecera: presentación y buscador; en ancho, a dos columnas (Luismi: sin hueco desaprovechado). */
+.portada-cabecera {
+  display: grid;
+  gap: var(--sp-24px);
+  padding: var(--sp-32px) var(--sp-20px) var(--sp-24px);
+  background: var(--portada-cabecera-fondo);
+  color: var(--portada-cabecera-texto);
+}
+
+@container (width > 64rem) {
+  .portada-cabecera {
+    grid-template-columns: var(--portada-cabecera-columnas-ancha);
+    align-items: center;
+    gap: var(--sp-40px);
+    padding: var(--sp-40px);
+  }
+}
+
+.portada-cabecera__intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-8px);
+}
+
+@media (width > 72rem) {
+  /* Tarjeta con los mismos bordes que la lista de debajo (Luismi, 21-12) */
+  .portada-cabecera {
+    margin-block-start: var(--sp-24px);
+    margin-inline: var(--sp-20px);
+    border-radius: var(--r-xl);
+  }
+}
+
+.portada-cabecera__escudo {
+  inline-size: var(--portada-escudo-ancho);
+  block-size: auto;
+}
+
+@container (width > 64rem) {
+  .portada-cabecera__escudo {
+    inline-size: var(--portada-escudo-ancho-ancha);
+  }
+}
+
+.portada-cabecera__antetitulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--portada-cabecera-suave);
+}
+
+.portada-cabecera__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--portada-titulo-texto);
+  line-height: var(--lh-none);
+}
+
+.portada-cabecera__texto {
+  margin: 0;
+  max-inline-size: 40ch;
+  line-height: var(--lh-snug);
+  color: var(--portada-cabecera-suave);
+}
+
+.buscador {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-12px);
+  min-inline-size: 0;
+}
+
+.buscador__etiqueta {
+  font-weight: var(--fw-semibold);
+}
+
+.buscador__campo {
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  min-block-size: var(--portada-control-alto);
+  padding: 0 var(--sp-12px);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+}
+
+.buscador__campo:focus-within {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+.buscador__entrada {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--portada-control-alto);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-body-lg);
+  outline: none;
+}
+
+.icono {
+  inline-size: var(--portada-icono-lado);
+  block-size: var(--portada-icono-lado);
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--text-muted);
+}
+
+/* Filtros: botones dibujados (N24), desplazables en horizontal en el móvil */
+/* Los filtros, debajo de la cabecera: en el móvil cada grupo es UNA fila que se desliza (N22) */
+.filtros {
+  display: grid;
+  gap: var(--sp-8px);
+  padding: 0 var(--sp-20px);
+}
+
+.filtro[hidden] {
+  display: none;
+}
+
+.filtros[hidden] {
+  display: none;
+}
+
+.personas[hidden] {
+  display: none;
+}
+
+/* Al elegir un equipo, la vuelta a la lista: botón dibujado de 44 px (N22, N24) */
+.volver {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-16px);
+  padding: 0 var(--sp-20px);
+  scroll-margin-block-start: var(--sp-16px);
+}
+
+.volver[hidden] {
+  display: none;
+}
+
+.volver__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  min-block-size: var(--portada-control-alto);
+  padding: 0 var(--sp-16px) 0 var(--sp-12px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+/* El equipo elegido, encima de sus tarjetas */
+.volver__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-h2);
+  line-height: var(--lh-tight);
+}
+
+.volver__boton:hover {
+  background: var(--surface-hover);
+}
+
+.volver__boton:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.filtro {
+  display: flex;
+  gap: var(--sp-8px);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-block-end: var(--sp-4px);
+}
+
+@container (width > 48rem) {
+  .filtro {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+.filtro__opcion {
+  flex: none;
+  scroll-snap-align: start;
+  min-block-size: var(--portada-control-alto);
+  padding: 0 var(--sp-16px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filtro__opcion:hover {
+  background: var(--surface-hover);
+}
+
+/* El filtro elegido, en el naranja del club (Luismi, 21-12) */
+.filtro__opcion[aria-pressed="true"] {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+}
+
+.filtro__opcion:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.personas__cuenta {
+  margin: 0;
+  padding: 0 var(--sp-20px);
+  font-size: var(--t-sm);
+  color: var(--text-muted);
+}
+
+.personas {
+  display: grid;
+  gap: var(--sp-8px);
+  margin: 0;
+  padding: 0 var(--sp-20px);
+  list-style: none;
+}
+
+@container (width > 48rem) {
+  .personas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (width > 64rem) {
+  .personas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Dentro de un equipo, el primer jugador empieza fila: equipo y entrenador quedan solos en la primera. */
+.personas__persona.es-salto {
+  grid-column-start: 1;
+}
+
+.persona {
+  display: grid;
+  gap: var(--sp-2px);
+  min-block-size: 100%;
+  padding: var(--sp-12px) var(--sp-16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  background: var(--surface-raised);
+  color: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+/* El equipo en la lista: un botón que abre su Wrapped, su entrenador y sus jugadores */
+.persona--boton {
+  inline-size: 100%;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.persona:hover {
+  border-color: var(--border);
+  background: var(--surface-hover);
+}
+
+/* Un tono por tipo, tintado: el equipo en azul, los jugadores en naranja; el entrenador, en gris (neutra). */
+.persona--equipo {
+  border-color: var(--persona-equipo-borde);
+  background: var(--persona-equipo-fondo);
+}
+
+.persona--equipo:hover {
+  border-color: var(--persona-equipo-borde);
+  background: var(--persona-equipo-fondo-hover);
+}
+
+.persona--jugador {
+  border-color: var(--persona-jugador-borde);
+  background: var(--persona-jugador-fondo);
+}
+
+.persona--jugador:hover {
+  border-color: var(--persona-jugador-borde);
+  background: var(--persona-jugador-fondo-hover);
+}
+
+.persona:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.persona__nombre {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-h3);
+  line-height: var(--lh-tight);
+}
+
+.persona__alias {
+  font-weight: var(--fw-semibold);
+  color: var(--text-accent);
+}
+
+.persona__equipo {
+  font-size: var(--t-sm);
+}
+
+.persona__liga {
+  font-size: var(--t-sm);
+  color: var(--text-muted);
+}
+
+.personas__vacio {
+  margin: 0;
+  padding: 0 var(--sp-20px);
+  color: var(--text-muted);
+}
+
+.portada-pie {
+  padding: 0 var(--sp-20px);
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
+
+/* Lo que se cierra el 8-1 (CONFIG.cierre): sin caja propia, para que la rejilla de .portada no cambie. */
+.portada__abierta {
+  display: contents;
+}
+
+.portada__abierta[hidden],
+.buscador[hidden],
+.portada-cabecera__texto[hidden] {
+  display: none;
+}
+
+/* El aviso de después del cierre, en lugar del buscador y los equipos. */
+.cierre {
+  margin: 0;
+  padding: 0 var(--sp-20px);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--text);
+}

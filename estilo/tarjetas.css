@@ -1,0 +1,953 @@
+/* Piezas de las láminas (Luismi, 21-12: «más tarjetas y menos texto plano», insignias dibujadas,
+   iconos que se mueven, cromo final «tipo FIFA») y sus animaciones. Va aparte de historia.css por
+   tamaño (≤ 1000 líneas). Todo se anima solo en la lámina actual y nada con «movimiento reducido». */
+:root {
+  --tarjeta-fondo: color-mix(in oklab, #ffffff 9%, transparent);
+  --tarjeta-borde: color-mix(in oklab, #ffffff 16%, transparent);
+  --tarjeta-fondo-crema: color-mix(in oklab, #ffffff 72%, transparent);
+  --tarjeta-borde-crema: color-mix(in oklab, var(--brand-primary) 16%, transparent);
+  /* Quinteto y «En la liga» van seguidas: una en naranja y otra en azul, para que se distingan (Luismi, 22-12). */
+  --tarjeta-fondo-naranja: color-mix(in oklab, var(--lamina-acento) 14%, var(--tarjeta-fondo-crema));
+  --tarjeta-borde-naranja: color-mix(in oklab, var(--lamina-acento) 60%, transparent);
+  --tarjeta-fondo-azul: color-mix(in oklab, var(--info-solid) 14%, var(--tarjeta-fondo-crema));
+  --tarjeta-borde-azul: color-mix(in oklab, var(--brand-primary) 45%, transparent);
+  --tarjeta-radio: 1rem;
+  --tarjeta-icono-lado: 2.25rem;
+  --tarjeta-icono-fondo: color-mix(in oklab, var(--lamina-acento) 22%, transparent);
+  /* Medallas de «A quién más le has metido» (Luismi, 21-12) */
+  --tarjeta-icono-oro: #f2c94c;
+  --tarjeta-icono-plata: #c9d3dd;
+  --tarjeta-icono-bronce: #d08a4e;
+  --tarjeta-lugar-icono-lado: 1.25em;
+  --lamina-lugar-icono-lado: 0.9em;
+  --tarjeta-valor-texto: clamp(1.6rem, 8cqi, 2.4rem);
+  --tarjeta-que-texto: var(--t-sm);
+  --tarjeta-nota-texto: clamp(0.72rem, 3cqi, 0.85rem);
+  /* Tarjetas altas (impacto): icono arriba, cifra grande y más aire. */
+  --tarjeta-alta-alto: 9.5rem;
+  --tarjeta-alta-icono-lado: 3rem;
+  --tarjeta-alta-valor-texto: clamp(2.2rem, 12cqi, 3.2rem);
+
+  --insignia-lado: 4.25rem;
+  --insignia-lado-cromo: 3rem;
+  --insignia-forma: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  --insignia-fondo: linear-gradient(150deg, color-mix(in oklab, var(--lamina-acento) 70%, #ffd36b), var(--lamina-acento) 55%, color-mix(in oklab, var(--lamina-acento) 70%, #3a1200));
+  --insignia-brillo: linear-gradient(115deg, transparent 35%, color-mix(in oklab, #ffffff 55%, transparent) 50%, transparent 65%);
+  --insignia-icono-lado: 2rem;
+  --insignia-lado-lista: 3.25rem;
+  --insignia-icono-lado-lista: 1.5rem;
+
+  --retrato-lado: 6rem;
+  --retrato-borde: 3px;
+
+  --ranking-puesto-ancho: 3.25rem;
+  --ranking-puesto-texto: clamp(2.4rem, 13cqi, 3.4rem);
+  --ranking-valor-texto: clamp(1.4rem, 7cqi, 2rem);
+
+  --cromo-oro: color-mix(in oklab, var(--lamina-acento) 45%, #ffd36b);
+  --cromo-fondo-oscuro: color-mix(in oklab, var(--brand-primary) 55%, #02060d);
+  --cromo-fondo: linear-gradient(165deg, var(--brand-primary), var(--cromo-fondo-oscuro));
+  --cromo-marco: linear-gradient(135deg, var(--cromo-oro), var(--lamina-acento) 45%, var(--cromo-oro) 70%, var(--lamina-acento));
+  --cromo-borde: 3px;
+  --cromo-marco-blanco: #ffffff;
+  --raya-color-fina-naranja: color-mix(in oklab, #ffffff 55%, transparent);
+  --raya-color-ancha-naranja: color-mix(in oklab, var(--lamina-crema-fondo) 22%, transparent);
+  --raya-color-acento-naranja: color-mix(in oklab, var(--brand-primary) 75%, transparent);
+  --cromo-radio: 1.5rem;
+  --cromo-retrato-ancho: min(38cqi, 10rem);
+  --cromo-insignia-icono-lado: 45%;
+  --cromo-insignia-lado: min(28cqi, 7rem);
+  --cromo-pila-texto: clamp(1.2rem, 6cqi, 1.6rem);
+  --cromo-apellidos-texto: clamp(1.9rem, 10cqi, 2.8rem);
+  --cromo-apellidos-texto-largo: clamp(1.5rem, 7.5cqi, 2.1rem);
+  --cromo-valor-texto: clamp(1.3rem, 6.5cqi, 1.8rem);
+  --cromo-escudo-alto: 2.25rem;
+
+  --entrada-tiempo: 520ms;
+  --entrada-paso: 90ms;
+  --entrada-desplazamiento: 1.25rem;
+  --barra-tiempo: 0.6s;
+  --barra-retardo: 0s;
+  /* Cómplice: las fotos llegan de cada lado y chocan (brindis); las manos se dan un apretón. */
+  --pareja-tiempo: 0.9s;
+  --pareja-desde: 60cqi;
+  --pareja-choque: 6%;
+  --pareja-union-lado: 2.5rem;
+  --apreton-ciclo: 1.1s;
+  --apreton-recorrido: 14%;
+  /* Confeti del cromo final: cae por la lámina y desaparece al salir por abajo. */
+  --confeti-ancho: 0.5rem;
+  --confeti-alto: 0.85rem;
+  --confeti-tiempo: 2.6s;
+  --confeti-retardo: 0s;
+  --confeti-x: 50%;
+  --confeti-deriva: 0rem;
+  --confeti-caida: 100vh;
+  --confeti-giro: 720deg;
+  --confeti-color: var(--lamina-acento);
+  --confeti-capa: var(--z-raise);
+  /* Las insignias entran una a una desde la izquierda (Luismi, 21-12). */
+  --insignia-paso: 0.22s;
+  --insignia-entrada-tiempo: 0.6s;
+  --insignia-entrada-desde: -110%;
+  /* El icono de una tarjeta: su círculo aparece, el trazo se dibuja y luego se mueve (tras la tarjeta). */
+  --retardo-hijo: 0s;
+  --trazo-largo: 100;
+  --burbuja-tiempo: 0.5s;
+  --burbuja-espera: 0.15s;
+  --dibujo-tiempo: 0.9s;
+  --dibujo-espera: 0.3s;
+  --brillo-ciclo: 3.2s;
+  --cromo-giro: 70deg;
+  --cromo-perspectiva: 60rem;
+  --cromo-tiempo: 900ms;
+}
+
+/* ── Tarjetas ─────────────────────────────────────────────────────────── */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8px);
+}
+
+.tarjetas--tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tarjetas--una {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tarjetas--altas {
+  gap: var(--sp-12px);
+}
+
+.tarjetas--altas .tarjeta {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: var(--sp-4px);
+  min-block-size: var(--tarjeta-alta-alto);
+  padding: var(--sp-16px);
+}
+
+.tarjetas--altas .tarjeta:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* La que queda sola ocupa la fila en tres columnas: icono, dato y texto (Luismi, 21-12: sin hueco). */
+.tarjetas--altas .tarjeta:last-child:nth-child(odd) {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--sp-12px);
+  min-block-size: 0;
+}
+
+.tarjetas--altas .tarjeta:last-child:nth-child(odd) .tarjeta__icono {
+  grid-row: 1 / span 2;
+  margin-block-end: 0;
+}
+
+.tarjetas--altas .tarjeta:last-child:nth-child(odd) .tarjeta__valor {
+  grid-row: 1 / span 2;
+}
+
+.tarjetas--altas .tarjeta:last-child:nth-child(odd) :is(.tarjeta__que, .tarjeta__nota) {
+  grid-column: 3;
+}
+
+.tarjetas--altas .tarjeta__icono {
+  grid-row: auto;
+  inline-size: var(--tarjeta-alta-icono-lado);
+  block-size: var(--tarjeta-alta-icono-lado);
+  margin-block-end: var(--sp-8px);
+}
+
+.tarjetas--altas .tarjeta__valor {
+  font-size: var(--tarjeta-alta-valor-texto);
+}
+
+.tarjeta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--sp-8px);
+  padding: var(--sp-12px);
+  border: 1px solid var(--tarjeta-borde);
+  border-radius: var(--tarjeta-radio);
+  background: var(--tarjeta-fondo);
+}
+
+.tarjetas--tres .tarjeta {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--sp-4px);
+}
+
+.lamina--crema .tarjeta {
+  border-color: var(--tarjeta-borde-crema);
+  background: var(--tarjeta-fondo-crema);
+}
+
+.tarjeta__icono {
+  display: grid;
+  place-items: center;
+  grid-row: span 3;
+  inline-size: var(--tarjeta-icono-lado);
+  block-size: var(--tarjeta-icono-lado);
+  border-radius: 50%;
+  background: var(--tarjeta-icono-fondo);
+  color: var(--lamina-acento);
+}
+
+.tarjeta__icono--oro {
+  background: color-mix(in oklab, var(--tarjeta-icono-oro) 22%, transparent);
+  color: var(--tarjeta-icono-oro);
+}
+
+.tarjeta__icono--plata {
+  background: color-mix(in oklab, var(--tarjeta-icono-plata) 22%, transparent);
+  color: var(--tarjeta-icono-plata);
+}
+
+.tarjeta__icono--bronce {
+  background: color-mix(in oklab, var(--tarjeta-icono-bronce) 22%, transparent);
+  color: var(--tarjeta-icono-bronce);
+}
+
+.tarjetas--tres .tarjeta__icono {
+  grid-row: auto;
+}
+
+.lamina--crema .tarjeta__icono {
+  color: var(--lamina-crema-acento);
+}
+
+.tarjeta__valor {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--tarjeta-valor-texto);
+  line-height: var(--lh-none);
+  overflow-wrap: anywhere;
+}
+
+.tarjeta__que {
+  margin: 0;
+  font-size: var(--tarjeta-que-texto);
+  font-weight: var(--fw-semibold);
+}
+
+.tarjeta__nota {
+  margin: 0;
+  font-size: var(--tarjeta-nota-texto);
+  color: var(--lamina-claro-suave);
+}
+
+/* Más aire entre la cifra y a quién se la ha hecho (Luismi, 21-12) */
+.tarjeta__que--separado {
+  margin-block-start: var(--sp-8px);
+}
+
+/* Casa o avión delante de la jornada */
+/* «Jornada 9» y una casa o un avión, sin «fuera de casa» (Luismi, 22-12: que se vea, no que se lea). */
+.lamina__lugar {
+  display: inline-flex;
+  vertical-align: middle;
+  color: var(--lamina-acento);
+}
+
+.lamina__lugar .icono {
+  inline-size: var(--lamina-lugar-icono-lado);
+  block-size: var(--lamina-lugar-icono-lado);
+}
+
+.tarjeta__nota--lugar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6px);
+}
+
+.tarjeta__nota--lugar .icono {
+  inline-size: var(--tarjeta-lugar-icono-lado);
+  block-size: var(--tarjeta-lugar-icono-lado);
+}
+
+/* Solo para lectores de pantalla */
+.tarjeta__oculto {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lamina--crema .tarjeta__nota {
+  color: var(--lamina-crema-suave);
+}
+
+/* ── Insignias dibujadas ──────────────────────────────────────────────── */
+/* La lámina de insignias: una lista (hexágono a la izquierda; nombre, dato y contexto al lado), que
+   cabe en el alto del móvil también con 7 u 8 insignias y su contexto. */
+.insignias {
+  display: grid;
+  gap: var(--sp-12px);
+}
+
+.insignias .insignia {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  column-gap: var(--sp-12px);
+  row-gap: 0;
+  text-align: start;
+}
+
+.insignias .insignia__escudo {
+  grid-row: span 3;
+  inline-size: var(--insignia-lado-lista);
+  block-size: var(--insignia-lado-lista);
+}
+
+.insignias .insignia__escudo .icono {
+  inline-size: var(--insignia-icono-lado-lista);
+  block-size: var(--insignia-icono-lado-lista);
+}
+
+.insignia {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4px);
+  text-align: center;
+}
+
+.insignia__escudo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--insignia-lado);
+  block-size: var(--insignia-lado);
+  overflow: hidden;
+  clip-path: var(--insignia-forma);
+  background: var(--insignia-fondo);
+  color: var(--lamina-claro-texto);
+}
+
+.insignia__escudo .icono {
+  inline-size: var(--insignia-icono-lado);
+  block-size: var(--insignia-icono-lado);
+}
+
+.insignia__escudo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--insignia-brillo);
+  transform: translateX(-100%);
+}
+
+.insignia__escudo--cromo {
+  inline-size: var(--insignia-lado-cromo);
+  block-size: var(--insignia-lado-cromo);
+}
+
+/* El cromo del equipo lleva el escudo del club donde iría la foto */
+.cromo__escudo-grande {
+  justify-self: center;
+  inline-size: var(--cromo-retrato-ancho);
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* Sin foto (entrenadores), el cromo lleva en su sitio el icono de su insignia, grande */
+.insignia__escudo--cromo-grande {
+  justify-self: center;
+  inline-size: var(--cromo-insignia-lado);
+  block-size: var(--cromo-insignia-lado);
+}
+
+.insignia__escudo--cromo-grande .icono {
+  inline-size: var(--cromo-insignia-icono-lado);
+  block-size: var(--cromo-insignia-icono-lado);
+}
+
+.insignia__nombre {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-body-lg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lamina-acento);
+}
+
+.lamina--crema .insignia__nombre {
+  color: var(--lamina-crema-acento);
+}
+
+.insignia__dato {
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+}
+
+/* El contexto de la insignia (Luismi, 21-12: «32 faltas, ¿son muchas?»). */
+.insignia__nota {
+  margin: 0;
+  font-size: var(--tarjeta-nota-texto);
+  color: var(--lamina-claro-suave);
+}
+
+/* ── Retratos (cómplice, cromo) ───────────────────────────────────────── */
+.retrato {
+  display: grid;
+  place-items: center;
+  inline-size: var(--retrato-lado);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: var(--retrato-borde) solid var(--lamina-acento);
+  border-radius: 50%;
+  background: var(--tarjeta-fondo);
+  color: var(--lamina-claro-suave);
+}
+
+.retrato > .icono {
+  inline-size: 45%;
+  block-size: 45%;
+}
+
+.retrato__foto {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pareja {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-12px);
+}
+
+.pareja__union {
+  color: var(--lamina-acento);
+}
+
+.pareja__union .icono {
+  inline-size: var(--pareja-union-lado);
+  block-size: var(--pareja-union-lado);
+}
+
+/* Las dos fotos entran desde cada lado y chocan en el centro (como un brindis) antes de quedarse. */
+.lamina.es-actual .pareja > .retrato:first-child {
+  animation: llega-izquierda var(--pareja-tiempo) var(--curva-salida) both;
+}
+
+.lamina.es-actual .pareja > .retrato:last-child {
+  animation: llega-derecha var(--pareja-tiempo) var(--curva-salida) both;
+}
+
+@keyframes llega-izquierda {
+  0% { transform: translateX(calc(var(--pareja-desde) * -1)) rotate(-20deg); opacity: 0; }
+  55% { transform: translateX(var(--pareja-choque)) rotate(8deg); opacity: 1; }
+  75% { transform: translateX(calc(var(--pareja-choque) * -0.5)) rotate(-3deg); }
+}
+
+@keyframes llega-derecha {
+  0% { transform: translateX(var(--pareja-desde)) rotate(20deg); opacity: 0; }
+  55% { transform: translateX(calc(var(--pareja-choque) * -1)) rotate(-8deg); opacity: 1; }
+  75% { transform: translateX(calc(var(--pareja-choque) * 0.5)) rotate(3deg); }
+}
+
+/* El apretón: las manos aparecen con el choque y se sacuden arriba y abajo. */
+.lamina.es-actual .pareja__union .icono {
+  animation: dibujar var(--dibujo-tiempo) var(--curva-vaiven) calc(var(--pareja-tiempo) * 0.5) both, apreton var(--apreton-ciclo) var(--curva-vaiven) var(--pareja-tiempo) 2;
+}
+
+@keyframes apreton {
+  25% { transform: translateY(calc(var(--apreton-recorrido) * -1)) rotate(-6deg); }
+  75% { transform: translateY(var(--apreton-recorrido)) rotate(6deg); }
+}
+
+/* Confeti (lo crea historia.js al entrar en la última; la imagen para Stories lo quita). */
+.confeti {
+  position: absolute;
+  inset: 0;
+  z-index: var(--confeti-capa);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confeti__trozo {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--confeti-x);
+  inline-size: var(--confeti-ancho);
+  block-size: var(--confeti-alto);
+  border-radius: var(--r-xs);
+  background: var(--confeti-color);
+  animation: confeti-cae var(--confeti-tiempo) var(--curva-caida) var(--confeti-retardo) both;
+}
+
+@keyframes confeti-cae {
+  from { transform: translate(0, -10vh) rotate(0); opacity: 1; }
+  to { transform: translate(var(--confeti-deriva), var(--confeti-caida)) rotate(var(--confeti-giro)); opacity: 1; }
+}
+
+/* ── Ranking: el puesto en su columna, a la altura del dato ───────────── */
+.ranking {
+  display: grid;
+  gap: var(--sp-8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranking__fila {
+  display: grid;
+  grid-template-columns: var(--ranking-puesto-ancho) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--sp-12px);
+  padding: var(--sp-8px) var(--sp-12px);
+  border: 1px solid var(--tarjeta-borde-azul);
+  border-radius: var(--tarjeta-radio);
+  background: var(--tarjeta-fondo-azul);
+}
+
+.ranking__puesto {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--ranking-puesto-texto);
+  line-height: var(--lh-none);
+  color: var(--lamina-crema-acento);
+}
+
+.ranking__ordinal {
+  font-size: 0.5em;
+  vertical-align: super;
+}
+
+.ranking__dato {
+  display: grid;
+}
+
+.ranking__que {
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--lamina-crema-suave);
+}
+
+.ranking__valor {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--ranking-valor-texto);
+  line-height: var(--lh-tight);
+}
+
+.ranking__de {
+  margin: 0;
+  font-size: var(--tarjeta-nota-texto);
+  color: var(--lamina-crema-suave);
+}
+
+.ranking__icono {
+  grid-row: auto;
+  justify-self: end;
+}
+
+/* ── Cromo final ──────────────────────────────────────────────────────── */
+.cromo {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4px);
+  padding: var(--sp-16px);
+  overflow: hidden;
+  border: var(--cromo-borde) solid transparent;
+  border-radius: var(--cromo-radio);
+  background: var(--cromo-fondo) padding-box, var(--cromo-marco) border-box;
+  color: var(--lamina-claro-texto);
+  text-align: center;
+}
+
+/* Sobre el fondo naranja, el borde del cromo en blanco. */
+.lamina--naranja .raya {
+  background: var(--raya-color-fina-naranja);
+}
+
+.lamina--naranja .raya:nth-child(3n + 2) {
+  background: var(--raya-color-ancha-naranja);
+}
+
+.lamina--naranja .raya:nth-child(3n) {
+  background: var(--raya-color-acento-naranja);
+}
+
+/* Botones sobre el naranja: fondo oro (el de «Máxima anotadora») y texto azul; el principal, azul. */
+.lamina--naranja .boton-historia {
+  border-color: var(--cromo-oro);
+  background: var(--cromo-oro);
+  color: var(--lamina-crema-texto);
+}
+
+.lamina--naranja .boton-historia--principal {
+  border-color: var(--lamina-crema-texto);
+  background: var(--lamina-crema-texto);
+  color: var(--lamina-claro-texto);
+}
+
+.lamina--naranja .cromo {
+  background: var(--cromo-fondo) padding-box, var(--cromo-marco-blanco) border-box;
+}
+
+.cromo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--insignia-brillo);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.cromo__arriba {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  justify-self: stretch;
+}
+
+.cromo__emblema {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+}
+
+.cromo__emblema-nombre {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-body-lg);
+  text-transform: uppercase;
+  color: var(--cromo-oro);
+}
+
+.cromo__escudo {
+  inline-size: auto;
+  block-size: var(--cromo-escudo-alto);
+}
+
+.retrato--cromo {
+  inline-size: var(--cromo-retrato-ancho);
+  border-color: var(--cromo-oro);
+}
+
+.cromo__nombre {
+  display: grid;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: 0.95;
+}
+
+.cromo__pila {
+  font-size: var(--cromo-pila-texto);
+}
+
+.cromo__apellidos {
+  font-size: var(--cromo-apellidos-texto);
+  color: var(--lamina-acento);
+}
+
+/* Apellidos largos («De la Torre Gil-Delgado»): un cuerpo menos, para que no partan en dos líneas */
+.cromo__apellidos--largo {
+  font-size: var(--cromo-apellidos-texto-largo);
+}
+
+.cromo__liga,
+.cromo__dato-emblema {
+  margin: 0;
+  font-size: var(--tarjeta-nota-texto);
+  color: var(--lamina-claro-suave);
+}
+
+.cromo__dato-emblema {
+  font-weight: var(--fw-semibold);
+  color: var(--cromo-oro);
+}
+
+.cromo__datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-self: stretch;
+  gap: var(--sp-8px);
+  margin: var(--sp-8px) 0 0;
+  padding-block-start: var(--sp-8px);
+  border-block-start: 1px solid var(--tarjeta-borde);
+}
+
+.cromo__dato {
+  display: grid;
+}
+
+.cromo__valor {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--cromo-valor-texto);
+  line-height: var(--lh-none);
+}
+
+.cromo__clave {
+  font-size: var(--tarjeta-nota-texto);
+  letter-spacing: 0.08em;
+  color: var(--cromo-oro);
+}
+
+/* ── Movimiento: solo en la lámina actual ─────────────────────────────── */
+.lamina.es-actual :is(.tarjeta, .insignia, .ranking__fila, .pareja, .quinteto__jugador) {
+  animation: entrar var(--entrada-tiempo) var(--curva-salida) both;
+}
+
+.lamina.es-actual :is(.tarjeta, .insignia, .ranking__fila, .quinteto__jugador):nth-child(2) { --retardo-hijo: var(--entrada-paso); animation-delay: var(--retardo-hijo); }
+.lamina.es-actual :is(.tarjeta, .insignia, .ranking__fila, .quinteto__jugador):nth-child(3) { --retardo-hijo: calc(var(--entrada-paso) * 2); animation-delay: var(--retardo-hijo); }
+.lamina.es-actual :is(.tarjeta, .insignia, .ranking__fila, .quinteto__jugador):nth-child(4) { --retardo-hijo: calc(var(--entrada-paso) * 3); animation-delay: var(--retardo-hijo); }
+.lamina.es-actual :is(.tarjeta, .insignia, .ranking__fila, .quinteto__jugador):nth-child(5) { --retardo-hijo: calc(var(--entrada-paso) * 4); animation-delay: var(--retardo-hijo); }
+.lamina.es-actual :is(.tarjeta, .insignia, .ranking__fila, .quinteto__jugador):nth-child(6) { --retardo-hijo: calc(var(--entrada-paso) * 5); animation-delay: var(--retardo-hijo); }
+.lamina.es-actual :is(.tarjeta, .insignia, .ranking__fila, .quinteto__jugador):nth-child(n + 7) { --retardo-hijo: calc(var(--entrada-paso) * 6); animation-delay: var(--retardo-hijo); }
+
+.lamina.es-actual .insignias .insignia {
+  animation: insignia-entra var(--insignia-entrada-tiempo) var(--curva-salida) var(--retardo-hijo) both;
+}
+
+.lamina.es-actual .insignias .insignia:nth-child(2) { --retardo-hijo: calc(var(--insignia-paso) * 1); }
+.lamina.es-actual .insignias .insignia:nth-child(3) { --retardo-hijo: calc(var(--insignia-paso) * 2); }
+.lamina.es-actual .insignias .insignia:nth-child(4) { --retardo-hijo: calc(var(--insignia-paso) * 3); }
+.lamina.es-actual .insignias .insignia:nth-child(5) { --retardo-hijo: calc(var(--insignia-paso) * 4); }
+.lamina.es-actual .insignias .insignia:nth-child(6) { --retardo-hijo: calc(var(--insignia-paso) * 5); }
+.lamina.es-actual .insignias .insignia:nth-child(7) { --retardo-hijo: calc(var(--insignia-paso) * 6); }
+.lamina.es-actual .insignias .insignia:nth-child(8) { --retardo-hijo: calc(var(--insignia-paso) * 7); }
+.lamina.es-actual .insignias .insignia:nth-child(9) { --retardo-hijo: calc(var(--insignia-paso) * 8); }
+.lamina.es-actual .insignias .insignia:nth-child(10) { --retardo-hijo: calc(var(--insignia-paso) * 9); }
+
+.lamina.es-actual .insignias .insignia__escudo {
+  animation-delay: calc(var(--retardo-hijo) + var(--burbuja-espera));
+}
+
+@keyframes insignia-entra {
+  from {
+    opacity: 0;
+    transform: translateX(var(--insignia-entrada-desde));
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(var(--entrada-desplazamiento));
+  }
+}
+
+/* Los iconos de las tarjetas se DIBUJAN al entrar (el trazo avanza; stroke-dash se hereda dentro del
+   <use>), su círculo aparece con rebote y después se quedan con su movimiento (Luismi, 21-12). */
+.lamina.es-actual .tarjeta__icono {
+  animation: burbuja var(--burbuja-tiempo) var(--curva-salida) calc(var(--retardo-hijo) + var(--burbuja-espera)) both;
+}
+
+.lamina.es-actual .tarjeta__icono .icono {
+  stroke-dasharray: var(--trazo-largo);
+  animation: dibujar var(--dibujo-tiempo) var(--curva-vaiven) calc(var(--retardo-hijo) + var(--dibujo-espera)) both;
+}
+
+
+@keyframes dibujar {
+  from { stroke-dashoffset: var(--trazo-largo); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes burbuja {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.15); }
+}
+
+
+
+
+
+.lamina.es-actual .insignia__escudo {
+  animation: insignia-aparece var(--entrada-tiempo) var(--curva-salida) both;
+}
+
+.lamina.es-actual .insignia__escudo::after,
+.lamina.es-actual .cromo::after {
+  animation: barrido var(--brillo-ciclo) var(--curva-vaiven) 1;
+}
+
+@keyframes insignia-aparece {
+  from { transform: scale(0.4) rotate(-30deg); opacity: 0; }
+}
+
+@keyframes barrido {
+  60%,
+  100% { transform: translateX(100%); }
+}
+
+.lamina.es-actual .cromo {
+  animation: cromo-gira var(--cromo-tiempo) var(--curva-salida) both;
+}
+
+@keyframes cromo-gira {
+  from { transform: perspective(var(--cromo-perspectiva)) rotateY(var(--cromo-giro)); opacity: 0; }
+}
+
+/* Las barras de los gráficos suben desde cero UNA A UNA (historia.js da a cada grupo su --barra-retardo)
+   y su cifra aparece cuando la barra llega arriba. */
+.lamina.es-actual :is(.cuartos__barra, .vuelta__barra) {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: crecer var(--barra-tiempo) var(--curva-rebote) var(--barra-retardo) both;
+}
+
+.lamina.es-actual :is(.cuartos__valor, .vuelta__margen) {
+  animation: aparecer var(--barra-tiempo) var(--curva-salida) calc(var(--barra-retardo) + var(--barra-tiempo) * 0.6) both;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}
+
+.lamina.es-actual .vuelta__barra--derrota {
+  transform-origin: top;
+}
+
+@keyframes crecer {
+  from { transform: scaleY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamina,
+  .lamina *,
+  .lamina::after,
+  .lamina *::after {
+    animation: none;
+  }
+}
+
+/* Quinteto de confianza */
+.quinteto {
+  display: grid;
+  gap: var(--sp-4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: quinteto;
+}
+
+.quinteto__jugador {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12px);
+  padding: var(--sp-4px) var(--sp-8px);
+  border: 1px solid var(--tarjeta-borde-naranja);
+  border-radius: var(--tarjeta-radio);
+  background: var(--tarjeta-fondo-naranja);
+}
+
+.retrato--quinteto {
+  --retrato-lado: var(--boton-historia-alto);
+  --retrato-borde: 2px;
+}
+
+.quinteto__nombre {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--boton-historia-alto);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-body-lg);
+  color: inherit;
+}
+
+.quinteto__dato {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.quinteto__minutos {
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--lamina-crema-suave);
+}
+
+/* ── Banquillo: tiempos muertos y rotación (Luismi, 21-12; idea de Canastio) ── */
+/* Una fila por tiempo muerto: parcial de antes (en contra, gris) y de después (a favor, naranja). */
+.tiempos {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Una raya entre cada tiempo muerto y tras el último, antes de la explicación. */
+.tiempos__fila {
+  display: grid;
+  gap: var(--sp-4px);
+  padding-block: var(--sp-8px);
+  border-block-end: 1px solid var(--lamina-claro-linea);
+}
+
+.tiempos__jornada {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-sm);
+}
+
+.tiempos__grafico {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.tiempos__barra--antes {
+  fill: var(--lamina-claro-suave);
+}
+
+.tiempos__barra--despues {
+  fill: var(--lamina-acento);
+}
+
+.tiempos__tm,
+.tiempos__valor {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--grafico-texto-pequeno);
+  fill: var(--lamina-claro-texto);
+}
+
+.tiempos__rival,
+.tiempos__leyenda {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--tarjeta-nota-texto);
+  color: var(--lamina-claro-suave);
+}
+
+.tiempos__leyenda {
+  padding-block-start: var(--sp-8px);
+  text-align: end;
+}
+
+/* La foto de la portada sale por la esquina (Luismi, 22-12): la recorta esta capa, del tamaño de la lámina,
+   para que lo que sobra no haga que la lámina se desplace en horizontal. */
+.portada__recorte {
+  position: absolute;
+  inset: 0;
+  z-index: var(--lamina-escudo-capa);
+  overflow: hidden;
+  pointer-events: none;
+}

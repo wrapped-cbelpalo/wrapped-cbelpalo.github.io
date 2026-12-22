@@ -1,0 +1,995 @@
+/* La historia: un marco 9:16 con una lámina a la vista. Los colores son los del club y no cambian con el
+   tema (como una historia de Instagram). El naranja solo va en letra grande: con texto pequeño no llega
+   a 4,5:1 ni sobre azul ni sobre blanco. Móvil primero: a pantalla completa; desde 34rem, marco centrado. */
+:root {
+  --historia-fondo: color-mix(in oklab, var(--brand-primary) 45%, #02060d);
+  --historia-ancho-hasta: 30rem;
+  --historia-boton-lado: 2.75rem;
+  --historia-segmento-alto: 3px;
+  --historia-segmento-fondo: color-mix(in oklab, #ffffff 30%, transparent);
+  --historia-segmento-color: #ffffff;
+  --historia-segmento-tiempo: 6s; /* lo pone historia.js por lámina, según su texto */
+  --historia-capa-laminas: var(--z-raise);
+  --historia-capa-cabecera: var(--z-sticky);
+  --historia-tiempo: var(--dur-slow);
+  /* Curvas propias: base-diseno solo trae --ease, --ease-in y --ease-spring (una var() sin definir dejaba
+     TODAS las animaciones en «none»; lo vigila test/variables-css.test.mjs). */
+  --curva-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-vaiven: cubic-bezier(0.65, 0, 0.35, 1);
+  --curva-caida: cubic-bezier(0.55, 0, 1, 0.45);
+  --curva-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --lamina-azul-fondo: var(--brand-primary);
+  --lamina-noche-fondo: color-mix(in oklab, var(--brand-primary) 60%, #02060d);
+  --lamina-crema-fondo: #fbf4ec;
+  --lamina-claro-texto: #ffffff;
+  --lamina-claro-suave: color-mix(in oklab, #ffffff 80%, var(--brand-primary));
+  --lamina-claro-linea: color-mix(in oklab, #ffffff 28%, transparent);
+  --lamina-crema-texto: var(--brand-primary);
+  --lamina-crema-suave: color-mix(in oklab, var(--brand-primary) 78%, #fbf4ec);
+  --lamina-crema-linea: color-mix(in oklab, var(--brand-primary) 22%, transparent);
+  --lamina-crema-acento: #b4460e;
+  /* La última (el cromo), sobre naranja (Luismi, 21-12); el texto y los botones, los de la crema. */
+  --lamina-naranja-fondo: linear-gradient(160deg, color-mix(in oklab, var(--brand-secondary) 92%, #ffffff), var(--brand-secondary) 55%, color-mix(in oklab, var(--brand-secondary) 80%, #5a1a00));
+  --lamina-acento: var(--brand-secondary);
+  --lamina-relleno-arriba: 5.5rem;
+  --lamina-cifra-texto: clamp(4.5rem, 30cqi, 9rem);
+  --lamina-cifra-media-texto: clamp(3rem, 17cqi, 5.5rem);
+  --lamina-titular-texto: clamp(1.6rem, 8cqi, 2.5rem);
+  --complice-pila-texto: clamp(1.4rem, 7cqi, 2.25rem);
+  --complice-apellidos-texto: clamp(1.9rem, 9.5cqi, 3rem);
+  --lamina-frase-texto: clamp(1rem, 4.4cqi, 1.25rem);
+  --portada-nombre-texto: clamp(2.75rem, 16cqi, 5.5rem);
+  /* El escudo de fondo de cada lámina: grande, girado, cortado por el borde y difuminado. */
+  --lamina-escudo-ancho: 135cqi;
+  --lamina-escudo-derecha: -48cqi;
+  --lamina-escudo-arriba: 6%;
+  --lamina-escudo-desenfoque: 5px;
+  --lamina-escudo-opacidad: 0.13;
+  --lamina-escudo-opacidad-crema: 0.09;
+  --lamina-escudo-capa: -1;  /* Fondo de las láminas: degradado diagonal hacia el naranja y rayas diagonales de grosores distintos. */
+  --lamina-degradado: linear-gradient(150deg, transparent 45%, color-mix(in oklab, var(--lamina-acento) 34%, transparent) 100%);
+  /* Portada: escudo a la izquierda y foto a la derecha, en círculo difuminado con velo azul. */
+  --portada-escudo-ancho: 38cqi;
+  /* La foto de la portada es FONDO, como el escudo de las demás láminas (Luismi, 21-12): círculo con el
+     borde fundido, velo del azul del fondo encima, algo desenfocada y detrás del nombre. */
+  --portada-retrato-lado: 76cqi;
+  --portada-retrato-derecha: -22cqi; /* sale por la derecha: incrustada en la esquina (Luismi, 22-12) */
+  --portada-retrato-arriba: -6cqi;
+  --portada-retrato-fundido: radial-gradient(circle closest-side, #000 52%, transparent 100%);
+  --portada-retrato-velo: color-mix(in oklab, var(--brand-primary) 48%, transparent);
+  --portada-retrato-desenfoque: 1.5px;
+  --portada-retrato-opacidad: 0.72;
+  --portada-pila-texto: clamp(1.9rem, 10cqi, 3.5rem);
+  /* Las rayas: solo un triángulo desde la esquina inferior derecha (≈ 35 % de la lámina) y entran deslizándose. */
+  --lamina-rayas-zona: polygon(100% 38%, 100% 100%, 22% 100%);
+  /* Cada raya entra deslizándose por su eje; historia.js le da al azar retardo, duración y desde dónde. */
+  --raya-inicio: 30%;
+  --raya-paso: 7.5%;
+  --raya-giro: 30deg;
+  --raya-ancho-fina: 0.8cqi;
+  --raya-ancho-ancha: 7cqi;
+  --raya-ancho-acento: 2cqi;
+  --raya-color-fina: color-mix(in oklab, #ffffff 13%, transparent);
+  --raya-color-ancha: color-mix(in oklab, #ffffff 6%, transparent);
+  --raya-color-acento: color-mix(in oklab, var(--lamina-acento) 30%, transparent);
+  --raya-color-fina-crema: color-mix(in oklab, var(--brand-primary) 16%, transparent);
+  --raya-color-ancha-crema: color-mix(in oklab, var(--brand-primary) 8%, transparent);
+  --raya-color-acento-crema: color-mix(in oklab, var(--lamina-crema-acento) 30%, transparent);
+  --raya-retardo: 0s;
+  --raya-duracion: 1s;
+  --raya-desde: 120%;
+  /* Portada: el escudo entra con zoom; el resto de la lámina, escalonado. */
+  --escudo-zoom-tiempo: 0.9s;
+  --escudo-zoom-desde: 0.15;
+  --escudo-zoom-pasa: 1.12;
+  --portada-retrato-tiempo: 1.6s;
+  --portada-retrato-zoom: 1.25;
+  --portada-nombre-retardo: 0.35s;
+  --portada-nombre-desde: -2.5rem;
+  --portada-titular-retardo: 0.8s;
+  --portada-titular-paso: 0.18s;
+  --lamina-entrada-tiempo: 0.55s;
+  --lamina-entrada-paso: 0.07s;
+  --lamina-entrada-desplazamiento: 0.75rem;
+  /* Mapa de tiro: cada tiro es un DISPARO que llega desde fuera de la pantalla a su sitio (origen y
+     retardo al azar, historia.js) y el anotado deja una onda. Las distancias, en unidades del viewBox. */
+  --gota-retardo: 0s;
+  --gota-tiempo: 0.55s;
+  --disparo-x: 0px; /* valores-ok: unidades del viewBox del mapa, las pone historia.js */
+  --disparo-y: -300px; /* valores-ok: unidades del viewBox del mapa, las pone historia.js */
+  --onda-tiempo: 0.8s;
+  --onda-escala: 3.2;
+  --lamina-capa-actual: var(--z-raise);
+  --sin-tiempo: 0s;
+  --portada-cifra-texto: clamp(1.35rem, 6.2cqi, 1.75rem);
+  --portada-linea-texto: clamp(0.8rem, 3.4cqi, 0.95rem);
+  --grafico-texto: 6px;
+  --grafico-texto-pequeno: 4px;
+  --grafico-alto-hasta: 75cqi;
+  --tiro-alto-hasta: 70cqi;
+  --icono-lado: 1.25rem;
+  --icono-lado-grande: 1.75rem;
+  --boton-historia-alto: 2.75rem;
+  /* La copia de una lámina para Stories (src/web/js/captura-lamina.js): 9:16 a ancho de móvil. */
+  --captura-ancho: 25.875rem;
+  --captura-alto: 46rem;
+}
+
+.pagina-historia {
+  margin: 0;
+  background: var(--historia-fondo);
+  font-family: var(--font-sans);
+  color: var(--lamina-claro-texto);
+}
+
+.icono {
+  inline-size: var(--icono-lado);
+  block-size: var(--icono-lado);
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.historia {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+}
+
+.historia__marco {
+  position: relative;
+  container-type: inline-size;
+  inline-size: 100%;
+  block-size: calc(100dvh - var(--historia-barra-alto));
+  overflow: hidden;
+  background: var(--lamina-azul-fondo);
+}
+
+@media (width > 34rem) {
+  .historia__marco {
+    inline-size: auto;
+    block-size: calc(100dvh - var(--sp-48px) - var(--historia-barra-alto));
+    max-inline-size: var(--historia-ancho-hasta);
+    aspect-ratio: 9 / 16;
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-xl);
+  }
+}
+
+.historia__cabecera {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--historia-capa-cabecera);
+  display: grid;
+  gap: var(--sp-8px);
+  padding: var(--sp-12px) var(--sp-12px) 0;
+}
+
+/* De quién es el Wrapped, bajo la marca: en cada lámina y en la imagen (Luismi, 21-12) */
+.historia__progreso {
+  display: flex;
+  gap: var(--sp-4px);
+}
+
+.historia__segmento {
+  flex: 1;
+  block-size: var(--historia-segmento-alto);
+  border-radius: var(--r-pill);
+  background-color: var(--historia-segmento-fondo);
+}
+
+.historia__segmento.es-visto {
+  background: var(--historia-segmento-color);
+}
+
+/* La lámina a la vista: su segmento se llena en lo que dura (como en Instagram) y al llenarse pasa la
+   siguiente; quieto mientras se mantiene pulsada (.es-pausa) o con «reducir movimiento» (lleno). */
+.historia__segmento.es-actual {
+  background-image: linear-gradient(var(--historia-segmento-color), var(--historia-segmento-color));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.historia.es-avanza .historia__segmento.es-actual {
+  animation: segmento-llena var(--historia-segmento-tiempo) linear both;
+}
+
+.historia.es-pausa .historia__segmento.es-actual {
+  animation-play-state: paused;
+}
+
+@keyframes segmento-llena {
+  from { background-size: 0 100%; }
+}
+
+.historia__marco--claro {
+  background: var(--lamina-crema-fondo);
+}
+
+.historia__marco--claro .historia__cabecera {
+  color: var(--lamina-crema-texto);
+}
+
+.historia__marco--claro .historia__segmento {
+  background-color: var(--lamina-crema-linea);
+}
+
+.historia__marco--claro .historia__segmento.es-visto {
+  background: var(--lamina-crema-texto);
+}
+
+.historia__marco--claro .historia__segmento.es-actual {
+  background-image: linear-gradient(var(--lamina-crema-texto), var(--lamina-crema-texto));
+}
+
+.historia__marco--claro .historia__contador {
+  color: var(--lamina-crema-suave);
+}
+
+.historia__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8px);
+}
+
+.historia__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  min-block-size: var(--historia-boton-lado);
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-body-lg);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.historia__contador {
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--lamina-claro-suave);
+}
+
+.historia__compartir {
+  display: grid;
+  place-items: center;
+  inline-size: var(--historia-boton-lado);
+  block-size: var(--historia-boton-lado);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.historia__cerrar {
+  display: grid;
+  place-items: center;
+  inline-size: var(--historia-boton-lado);
+  block-size: var(--historia-boton-lado);
+  color: inherit;
+}
+
+.historia__laminas {
+  position: absolute;
+  inset: 0;
+  z-index: var(--historia-capa-laminas);
+  pointer-events: none;
+}
+
+/* Las zonas de toque quedan DEBAJO de las láminas, que dejan pasar el toque salvo en enlaces y botones. */
+.historia__zona {
+  position: absolute;
+  inset-block: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.historia__zona--atras {
+  inset-inline-start: 0;
+  inline-size: 30%;
+}
+
+.historia__zona--adelante {
+  inset-inline-end: 0;
+  inline-size: 70%;
+}
+
+.historia__zona:focus-visible {
+  outline: 2px solid var(--lamina-claro-texto);
+  outline-offset: -4px; /* valores-ok: el anillo de foco va por dentro del marco, que recorta */
+}
+
+.lamina {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-12px);
+  padding: var(--lamina-relleno-arriba) var(--sp-24px) var(--sp-32px);
+  overflow-y: auto;
+  /* Al pasar, la nueva se funde POR ENCIMA y la que sale sigue opaca debajo hasta que la tapa (sin zoom del
+     fondo ni marco a la vista entre las dos; Luismi, 21-12). El contenido entra con sus propias animaciones. */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--sin-tiempo) linear var(--historia-tiempo), visibility var(--sin-tiempo) linear var(--historia-tiempo);
+  background: var(--lamina-degradado), var(--lamina-azul-fondo);
+  color: var(--lamina-claro-texto);
+}
+
+/* El escudo del club, de fondo: entre el color de la lámina y su contenido (isolation). */
+.lamina {
+  isolation: isolate;
+}
+
+/* La caja ocupa la lámina justa y el escudo se descuadra DENTRO (fondo desplazado): así se corta en el
+   borde sin desbordar (una caja girada o fuera de la lámina la hacía desplazarse en horizontal). */
+.lamina::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--lamina-escudo-capa);
+  background: url("../marca/escudo-320.png") no-repeat right var(--lamina-escudo-derecha) top var(--lamina-escudo-arriba) / var(--lamina-escudo-ancho) auto;
+  opacity: var(--lamina-escudo-opacidad);
+  filter: blur(var(--lamina-escudo-desenfoque));
+  pointer-events: none;
+}
+
+/* Las rayas, en un triángulo desde la esquina inferior derecha, por detrás de las tarjetas. Son
+   elementos (no un degradado) para que cada una entre con su propio deslizamiento y para que la imagen
+   de Stories las pinte igual que la web. */
+.rayas {
+  position: absolute;
+  inset: 0;
+  z-index: var(--lamina-escudo-capa);
+  overflow: hidden;
+  clip-path: var(--lamina-rayas-zona);
+  pointer-events: none;
+}
+
+.raya {
+  --raya-orden: 0;
+  position: absolute;
+  inset-block: -30%;
+  inset-inline-start: calc(var(--raya-inicio) + var(--raya-paso) * var(--raya-orden));
+  inline-size: var(--raya-ancho-fina);
+  background: var(--raya-color-fina);
+  transform: rotate(var(--raya-giro));
+}
+
+.raya:nth-child(3n + 2) {
+  inline-size: var(--raya-ancho-ancha);
+  background: var(--raya-color-ancha);
+}
+
+.raya:nth-child(3n) {
+  inline-size: var(--raya-ancho-acento);
+  background: var(--raya-color-acento);
+}
+
+.lamina--crema .raya {
+  background: var(--raya-color-fina-crema);
+}
+
+.lamina--crema .raya:nth-child(3n + 2) {
+  background: var(--raya-color-ancha-crema);
+}
+
+.lamina--crema .raya:nth-child(3n) {
+  background: var(--raya-color-acento-crema);
+}
+
+.raya:nth-child(2) { --raya-orden: 1; }
+.raya:nth-child(3) { --raya-orden: 2; }
+.raya:nth-child(4) { --raya-orden: 3; }
+.raya:nth-child(5) { --raya-orden: 4; }
+.raya:nth-child(6) { --raya-orden: 5; }
+.raya:nth-child(7) { --raya-orden: 6; }
+.raya:nth-child(8) { --raya-orden: 7; }
+.raya:nth-child(9) { --raya-orden: 8; }
+.raya:nth-child(10) { --raya-orden: 9; }
+.raya:nth-child(11) { --raya-orden: 10; }
+.raya:nth-child(12) { --raya-orden: 11; }
+
+.lamina.es-actual .raya {
+  animation: raya-entra var(--raya-duracion) var(--curva-salida) var(--raya-retardo) both;
+}
+
+@keyframes raya-entra {
+  from {
+    transform: rotate(var(--raya-giro)) translateY(var(--raya-desde));
+    opacity: 0;
+  }
+}
+
+/* Todo lo de la lámina entra escalonado (las tarjetas, insignias y gráficos llevan además lo suyo). */
+.lamina.es-actual > :not(.rayas, .confeti) {
+  animation: lamina-entra var(--lamina-entrada-tiempo) var(--curva-salida) both;
+}
+
+.lamina.es-actual > :nth-child(3) { animation-delay: var(--lamina-entrada-paso); }
+.lamina.es-actual > :nth-child(4) { animation-delay: calc(var(--lamina-entrada-paso) * 2); }
+.lamina.es-actual > :nth-child(5) { animation-delay: calc(var(--lamina-entrada-paso) * 3); }
+.lamina.es-actual > :nth-child(6) { animation-delay: calc(var(--lamina-entrada-paso) * 4); }
+.lamina.es-actual > :nth-child(7) { animation-delay: calc(var(--lamina-entrada-paso) * 5); }
+.lamina.es-actual > :nth-child(n + 8) { animation-delay: calc(var(--lamina-entrada-paso) * 6); }
+
+@keyframes lamina-entra {
+  from {
+    opacity: 0;
+    transform: translateY(var(--lamina-entrada-desplazamiento));
+  }
+}
+
+/* El escudo de la portada aparece con zoom (Luismi, 21-12). */
+.lamina.es-actual > .portada__escudo {
+  transform-origin: left center;
+  animation: escudo-zoom var(--escudo-zoom-tiempo) var(--curva-salida) both;
+}
+
+/* El resto de la portada: la foto se revela despacio, el nombre entra por partes y los titulares, uno a uno. */
+.lamina.es-actual > .portada__retrato {
+  animation: retrato-revela var(--portada-retrato-tiempo) var(--curva-salida) both;
+}
+
+.lamina.es-actual :is(.portada__pila, .portada__apellidos) {
+  animation: nombre-entra var(--lamina-entrada-tiempo) var(--curva-salida) var(--portada-nombre-retardo) both;
+}
+
+.lamina.es-actual .portada__apellidos {
+  animation-delay: calc(var(--portada-nombre-retardo) + var(--lamina-entrada-paso) * 2);
+}
+
+.lamina.es-actual .portada__lista > li {
+  animation: nombre-entra var(--lamina-entrada-tiempo) var(--curva-salida) var(--portada-titular-retardo) both;
+}
+
+.lamina.es-actual .portada__lista > li:nth-child(2) { animation-delay: calc(var(--portada-titular-retardo) + var(--portada-titular-paso)); }
+.lamina.es-actual .portada__lista > li:nth-child(3) { animation-delay: calc(var(--portada-titular-retardo) + var(--portada-titular-paso) * 2); }
+
+@keyframes retrato-revela {
+  from { opacity: 0; transform: scale(var(--portada-retrato-zoom)); }
+}
+
+@keyframes nombre-entra {
+  from { opacity: 0; transform: translateX(var(--portada-nombre-desde)); }
+}
+
+@keyframes escudo-zoom {
+  0% { transform: scale(var(--escudo-zoom-desde)); opacity: 0; }
+  65% { transform: scale(var(--escudo-zoom-pasa)); opacity: 1; }
+}
+
+.lamina--crema::before {
+  opacity: var(--lamina-escudo-opacidad-crema);
+}
+
+.lamina.es-actual {
+  z-index: var(--lamina-capa-actual);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--historia-tiempo) var(--curva-salida), visibility var(--sin-tiempo);
+}
+
+.lamina a,
+.lamina button {
+  pointer-events: auto;
+}
+
+.lamina--noche {
+  background: var(--lamina-degradado), var(--lamina-noche-fondo);
+}
+
+.lamina--crema {
+  background: var(--lamina-crema-fondo);
+  color: var(--lamina-crema-texto);
+}
+
+.lamina--naranja {
+  background: var(--lamina-naranja-fondo);
+}
+
+.lamina--portada {
+  justify-content: center;
+}
+
+/* En la portada el escudo se ve entero: sin el difuminado de fondo. */
+.lamina--portada::before {
+  content: none;
+}
+
+.lamina__etiqueta {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--t-body-lg);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lamina-claro-suave);
+}
+
+.lamina--crema .lamina__etiqueta {
+  color: var(--lamina-crema-acento);
+}
+
+.lamina__cifra {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--lamina-cifra-texto);
+  line-height: var(--lh-none);
+  font-variant-numeric: tabular-nums;
+  color: var(--lamina-acento);
+}
+
+.lamina__cifra--media {
+  font-size: var(--lamina-cifra-media-texto);
+}
+
+.lamina--crema .lamina__cifra {
+  color: var(--lamina-crema-acento);
+}
+
+.lamina__titular {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--lamina-titular-texto);
+  line-height: var(--lh-tight);
+}
+
+.lamina__de {
+  font-size: var(--lamina-titular-texto);
+  color: var(--lamina-claro-suave);
+}
+
+.lamina--crema .lamina__de {
+  color: var(--lamina-crema-suave);
+}
+
+/* El cómplice, como el nombre de la portada: la pila en blanco y más pequeña; los apellidos en naranja. */
+.complice__nombre {
+  display: grid;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.complice__pila {
+  font-size: var(--complice-pila-texto);
+}
+
+.complice__apellidos {
+  font-size: var(--complice-apellidos-texto);
+  color: var(--lamina-acento);
+}
+
+.lamina__rival {
+  margin: 0;
+  font-size: var(--lamina-frase-texto);
+  color: var(--lamina-claro-suave);
+}
+
+.lamina__frase {
+  margin: 0;
+  font-size: var(--lamina-frase-texto);
+  line-height: var(--lh-snug);
+}
+
+.lamina__acciones {
+  display: grid;
+  gap: var(--sp-8px);
+}
+
+/* El aviso al compartir (cualquier lámina): flotando abajo, sobre todo lo demás; vacío no se ve. */
+.historia__aviso {
+  position: absolute;
+  inset-inline: var(--sp-16px);
+  inset-block-end: var(--sp-16px);
+  z-index: var(--historia-capa-cabecera);
+  margin: 0;
+  padding: var(--sp-8px) var(--sp-12px);
+  border-radius: var(--r-pill);
+  background: var(--lamina-crema-texto);
+  color: var(--lamina-crema-fondo);
+  font-size: var(--t-sm);
+  text-align: center;
+}
+
+.historia__aviso:empty {
+  display: none;
+}
+
+/* Portada */
+.portada__retrato {
+  position: absolute;
+  inset-block-start: var(--portada-retrato-arriba);
+  inset-inline-end: var(--portada-retrato-derecha);
+  z-index: var(--lamina-escudo-capa);
+  inline-size: var(--portada-retrato-lado);
+  aspect-ratio: 1;
+  overflow: hidden;
+  mask-image: var(--portada-retrato-fundido);
+  opacity: var(--portada-retrato-opacidad);
+}
+
+.portada__retrato::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--portada-retrato-velo);
+}
+
+.portada__foto {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: blur(var(--portada-retrato-desenfoque));
+}
+
+.portada__escudo {
+  inline-size: var(--portada-escudo-ancho);
+  block-size: auto;
+}
+
+.portada__nombre {
+  display: grid;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--portada-nombre-texto);
+  line-height: 0.92;
+}
+
+.portada__pila {
+  font-size: var(--portada-pila-texto);
+}
+
+.portada__apellidos {
+  color: var(--lamina-acento);
+}
+
+.portada__alias {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--lamina-titular-texto);
+  color: var(--lamina-acento);
+}
+
+.portada__equipo {
+  margin: 0;
+  font-size: var(--lamina-frase-texto);
+  color: var(--lamina-claro-suave);
+}
+
+.portada__frases {
+  display: grid;
+  gap: var(--sp-8px);
+  margin-block-start: var(--sp-16px);
+  padding-block-start: var(--sp-16px);
+  border-block-start: 1px solid var(--lamina-claro-linea);
+}
+
+.portada__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lamina-claro-suave);
+}
+
+.portada__lista {
+  display: grid;
+  gap: var(--sp-12px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--lamina-frase-texto);
+  line-height: var(--lh-snug);
+}
+
+.portada__frase {
+  margin: 0;
+}
+
+.portada__cifra {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--portada-cifra-texto);
+  line-height: 1;
+  color: var(--lamina-acento);
+}
+
+.portada__linea {
+  margin: var(--sp-2px) 0 0;
+  font-size: var(--portada-linea-texto);
+  color: var(--lamina-claro-suave);
+}
+
+.portada__marcador {
+  white-space: nowrap;
+}
+
+.portada__dato {
+  font-weight: var(--fw-bold);
+}
+
+
+/* Ficha de datos: clave a la izquierda, valor a la derecha */
+
+/* Mapa de tiro */
+.tiro {
+  overflow: visible;
+  inline-size: 100%;
+  max-block-size: var(--tiro-alto-hasta);
+}
+
+.tiro__pista {
+  fill: none;
+  stroke: var(--lamina-claro-linea);
+}
+
+.tiro__punto--dentro {
+  fill: var(--lamina-acento);
+}
+
+.tiro__onda {
+  fill: none;
+  stroke: var(--lamina-acento);
+  stroke-width: 0.5;
+  opacity: 0;
+}
+
+/* Cada tiro cae como una gota sobre la pista: se estira al caer, se aplasta al tocar y, si entró, deja una onda. */
+.lamina.es-actual .tiro__punto {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: disparo var(--gota-tiempo) var(--curva-salida) var(--gota-retardo) both;
+}
+
+.lamina.es-actual .tiro__onda {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: onda var(--onda-tiempo) var(--curva-salida) calc(var(--gota-retardo) + var(--gota-tiempo) * 0.7) both;
+}
+
+/* Llega disparado desde fuera de la pantalla, frenando, y al clavarse en su sitio da un golpe. */
+@keyframes disparo {
+  0% { transform: translate(var(--disparo-x), var(--disparo-y)) scale(2.2); opacity: 0; }
+  15% { opacity: 1; }
+  80% { transform: translate(0, 0) scale(1); }
+  90% { transform: scale(1.6); }
+}
+
+@keyframes onda {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(var(--onda-escala)); opacity: 0; }
+}
+
+.tiro__punto--fallo {
+  fill: none;
+  stroke: var(--lamina-claro-suave);
+  stroke-width: 0.5;
+}
+
+.leyenda {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--lamina-claro-suave);
+}
+
+.leyenda__marca {
+  inline-size: var(--sp-10px);
+  block-size: var(--sp-10px);
+  border-radius: var(--r-pill);
+}
+
+.leyenda__marca--dentro {
+  background: var(--lamina-acento);
+}
+
+.leyenda__marca--fallo {
+  margin-inline-start: var(--sp-8px);
+  border: 1px solid var(--lamina-claro-suave);
+}
+
+/* La competición y la fase de un tramo (cantera con varias), bajo la etiqueta de la lámina */
+.lamina__tramo {
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: var(--fw-semibold);
+}
+
+/* Cada fase de una competición, encima de su gráfico (Luismi, 22-12) */
+.lamina__fase {
+  margin: var(--sp-8px) 0 0;
+  font-size: var(--t-xs);
+  color: var(--lamina-claro-suave);
+}
+
+/* Barras por cuarto y la vuelta partido a partido (SVG) */
+.cuartos,
+.vuelta {
+  inline-size: 100%;
+  max-block-size: var(--grafico-alto-hasta);
+  overflow: visible;
+}
+
+.vuelta {
+  max-block-size: none;
+}
+
+.cuartos__cero,
+.vuelta__cero {
+  stroke: var(--lamina-crema-linea);
+  stroke-width: 0.4;
+}
+
+.vuelta__cero {
+  stroke: var(--lamina-claro-linea);
+}
+
+.cuartos__barra {
+  fill: var(--lamina-crema-suave);
+}
+
+.cuartos__barra--mejor {
+  fill: var(--lamina-crema-acento);
+}
+
+.cuartos__valor,
+.cuartos__nombre {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--grafico-texto);
+  fill: currentcolor;
+}
+
+.vuelta__barra--victoria {
+  fill: var(--lamina-acento);
+}
+
+.vuelta__barra--derrota {
+  fill: var(--lamina-claro-suave);
+}
+
+.vuelta__margen,
+.vuelta__jornada {
+  font-family: var(--font-display);
+  font-size: var(--grafico-texto-pequeno);
+  fill: var(--lamina-claro-suave);
+}
+
+/* Marcador del mejor partido */
+.marcador {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--lamina-titular-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.marcador__resultado {
+  font-size: var(--t-body);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lamina-claro-suave);
+}
+
+/* Impacto y puestos en la liga: una cifra grande por fila */
+
+/* Puestos en la liga */
+
+/* Insignias */
+
+/* Momentos del entrenador */
+
+/* Cierre: el resumen y los botones */
+.lamina--cierre {
+  justify-content: center;
+}
+
+.boton-historia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8px);
+  min-block-size: var(--boton-historia-alto);
+  padding: 0 var(--sp-16px);
+  border: 1px solid var(--lamina-crema-texto);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--lamina-crema-texto);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton-historia--principal {
+  border-color: var(--lamina-crema-texto);
+  background: var(--lamina-crema-texto);
+  color: var(--lamina-crema-fondo);
+}
+
+/* «Ver Wrapped» del quinteto: a la derecha de la fila, en el tono de la lámina */
+.boton-historia--mini {
+  flex: none;
+  padding: 0 var(--sp-12px);
+  font-size: var(--t-sm);
+}
+
+.boton-historia--claro {
+  justify-self: start;
+  border-color: var(--lamina-claro-texto);
+  color: var(--lamina-claro-texto);
+}
+
+.boton-historia:focus-visible,
+.historia__marca:focus-visible,
+.historia__compartir:focus-visible,
+.historia__cerrar:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+/* La copia para Stories: el marco a 9:16 sin sombra ni esquinas, la cabecera solo con «CB El Palo
+   Wrapped 26/27» y la lámina ya quieta en su estado final (sin «.es-actual» no se anima nada). */
+.historia.es-captura {
+  display: block;
+  min-block-size: 0;
+}
+
+.historia__marco.es-captura {
+  inline-size: var(--captura-ancho);
+  block-size: var(--captura-alto);
+  max-inline-size: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.es-captura .historia__progreso,
+.es-captura .historia__aviso,
+.es-captura .historia__contador,
+.es-captura .historia__compartir,
+.es-captura .historia__cerrar {
+  display: none;
+}
+
+.lamina.es-captura {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  overflow: hidden;
+}
+
+.lamina--cierre.es-captura {
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamina {
+    transition: none;
+  }
+}

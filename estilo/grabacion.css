@@ -1,0 +1,137 @@
+/* Mientras se prepara el vídeo (Luismi, 22-12): una capa encima de la historia con la lámina de partida
+   desenfocada (una imagen quieta: lo que se graba por debajo no se ve moverse), el progreso y «Cancelar». */
+:root {
+  --grabacion-capa: var(--z-overlay);
+  --grabacion-desenfoque: 1.25rem;
+  --grabacion-zoom: 1.15;
+  --grabacion-velo: color-mix(in oklab, var(--brand-primary) 55%, transparent);
+  --grabacion-texto: #ffffff;
+  --grabacion-barra-alto: 0.5rem;
+  --grabacion-barra-ancho: 14rem;
+  --grabacion-barra-fondo: color-mix(in oklab, #ffffff 25%, transparent);
+  --grabacion-barra-color: var(--brand-secondary);
+  --grabacion-boton-alto: 2.75rem;
+  --grabacion-hecho: 0;
+  --grabacion-compartir-fondo: var(--lamina-crema-fondo);
+  --grabacion-compartir-texto: var(--lamina-crema-texto);
+}
+
+.grabacion {
+  position: absolute;
+  inset: 0;
+  z-index: var(--grabacion-capa);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--lamina-azul-fondo);
+  color: var(--grabacion-texto);
+}
+
+.grabacion[hidden] {
+  display: none;
+}
+
+.grabacion__fondo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: blur(var(--grabacion-desenfoque));
+  transform: scale(var(--grabacion-zoom));
+}
+
+.grabacion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grabacion-velo);
+}
+
+.grabacion__caja {
+  position: relative;
+  z-index: var(--z-raise);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-12px);
+  padding: var(--sp-24px);
+  text-align: center;
+}
+
+.grabacion__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-h3);
+}
+
+.grabacion__barra {
+  inline-size: var(--grabacion-barra-ancho);
+  block-size: var(--grabacion-barra-alto);
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--grabacion-barra-fondo);
+}
+
+.grabacion__hecho {
+  display: block;
+  block-size: 100%;
+  background: var(--grabacion-barra-color);
+  transform: scaleX(var(--grabacion-hecho));
+  transform-origin: left;
+}
+
+.grabacion__cifra {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-sm);
+}
+
+/* Con el vídeo listo, en el móvil (22-12): el menú de compartir solo se abre justo tras un toque, y tras
+   preparar el vídeo ese permiso ya ha caducado. Este botón da el toque nuevo. */
+.grabacion__compartir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  min-block-size: var(--grabacion-boton-alto);
+  padding: 0 var(--sp-24px);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--grabacion-compartir-fondo);
+  color: var(--grabacion-compartir-texto);
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.grabacion__compartir[hidden] {
+  display: none;
+}
+
+.grabacion__compartir:focus-visible {
+  outline: 2px solid var(--grabacion-texto);
+  outline-offset: 2px;
+}
+
+.grabacion__cancelar {
+  min-block-size: var(--grabacion-boton-alto);
+  padding: 0 var(--sp-24px);
+  border: 1px solid var(--grabacion-texto);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.grabacion__cancelar:hover {
+  background: var(--grabacion-barra-fondo);
+}
+
+.grabacion__cancelar:focus-visible {
+  outline: 2px solid var(--grabacion-texto);
+  outline-offset: 2px;
+}

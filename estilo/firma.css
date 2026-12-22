@@ -1,0 +1,34 @@
+/* La firma de AND Scout en cada lámina, de marca de agua (Luismi, 22-12). Va aparte de historia.css por
+   su tope de 1000 líneas. Con máscara para pintarla del color de cada fondo; la captura de Stories
+   incrusta la url() y sale igual. */
+:root {
+  /* Abajo a la derecha, sobre las rayas (Luismi, 22-12), dentro del relleno de abajo de la lámina. */
+  /* Doble de ancho y de alto que la primera y mucho más transparente: sutil (Luismi, 22-12). */
+  --lamina-firma-lado: 3rem;
+  --lamina-firma-abajo: var(--sp-12px);
+  --lamina-firma-derecha: var(--sp-12px);
+  --lamina-firma-opacidad: 0.18;
+  --lamina-firma-color: var(--lamina-acento);
+  --lamina-firma-color-crema: var(--lamina-crema-acento);
+  --lamina-firma-color-naranja: var(--lamina-claro-texto);
+}
+
+.lamina__firma {
+  position: absolute;
+  inset-block-end: var(--lamina-firma-abajo);
+  inset-inline-end: var(--lamina-firma-derecha);
+  inline-size: var(--lamina-firma-lado);
+  block-size: var(--lamina-firma-lado);
+  background: var(--lamina-firma-color);
+  mask: url("../marca/and-scout.svg") no-repeat center / contain;
+  opacity: var(--lamina-firma-opacidad);
+  pointer-events: none;
+}
+
+.lamina--crema .lamina__firma {
+  background: var(--lamina-firma-color-crema);
+}
+
+.lamina--naranja .lamina__firma {
+  background: var(--lamina-firma-color-naranja);
+}

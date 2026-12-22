@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wrapped CB El Palo · Temporada 26/27</title>
+<meta name="description" content="La temporada 26/27 de cada jugador sénior y cada entrenador del CB El Palo, para compartir.">
+<meta name="theme-color" content="#082654">
+<meta property="og:title" content="Wrapped CB El Palo · Temporada 26/27">
+<meta property="og:description" content="La temporada 26/27 de cada jugador sénior y cada entrenador del CB El Palo, para compartir.">
+<meta property="og:type" content="website">
+<link rel="icon" href="marca/icono-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="marca/icono-180.png">
+<link rel="stylesheet" href="base/css/tokens.css">
+<link rel="stylesheet" href="base/css/marcas/tokens-cb-el-palo.css">
+<link rel="stylesheet" href="estilo/portada.css">
+</head>
+<body class="pagina-portada">
+<main class="portada">
+  <header class="portada-cabecera">
+    <div class="portada-cabecera__intro">
+      <img class="portada-cabecera__escudo" src="marca/escudo-160.png" alt="Escudo del CB El Palo" width="160" height="112">
+      <p class="portada-cabecera__antetitulo">Temporada 26/27</p>
+      <h1 class="portada-cabecera__titulo">Wrapped CB El Palo</h1>
+      <p class="portada-cabecera__texto" data-hasta-cierre>Cada equipo del club, sus entrenadores y sus jugadores sénior tienen su historia en números. Búscate y compártela.</p>
+    </div>
+  <section class="buscador" aria-label="Buscador" data-hasta-cierre>
+    <label class="buscador__etiqueta" for="buscar">Nombre o equipo</label>
+    <div class="buscador__campo">
+      <svg class="icono" aria-hidden="true" focusable="false"><use href="base/css/iconos.svg#i-search"></use></svg>
+      <input class="buscador__entrada" id="buscar" type="search" autocomplete="off" placeholder="Escribe un nombre" data-buscar>
+    </div>
+  </section>
+  </header>
+  <p class="cierre" data-cierre="2027-01-08T00:00:00+01:00" hidden>El Wrapped vuelve al final de la temporada.</p>
+  <div class="portada__abierta" data-hasta-cierre>
+  <nav class="filtros" aria-label="Categoría" data-filtros>
+    <div class="filtro" role="group" aria-label="Categoría"><button class="filtro__opcion" type="button" data-filtro="familia" data-valor="" aria-pressed="true">Todas</button><button class="filtro__opcion" type="button" data-filtro="familia" data-valor="Senior" aria-pressed="false">Senior</button><button class="filtro__opcion" type="button" data-filtro="familia" data-valor="Junior" aria-pressed="false">Junior</button><button class="filtro__opcion" type="button" data-filtro="familia" data-valor="Cadete" aria-pressed="false">Cadete</button><button class="filtro__opcion" type="button" data-filtro="familia" data-valor="Infantil" aria-pressed="false">Infantil</button><button class="filtro__opcion" type="button" data-filtro="familia" data-valor="Minibasket" aria-pressed="false">Minibasket</button></div>
+  </nav>
+  <div class="volver" data-volver-caja hidden>
+    <button class="volver__boton" type="button" data-volver>
+      <svg class="icono" aria-hidden="true" focusable="false"><use href="base/css/iconos.svg#i-arrow-left"></use></svg>Todos los equipos
+    </button>
+    <h2 class="volver__titulo" data-titulo-equipo></h2>
+  </div>
+  <p class="personas__cuenta" data-cuenta role="status">37 equipos</p>
+  <ul class="personas" data-equipos><li class="personas__persona" data-familia="Senior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="senior n1 femenino" data-nombre="N1 Femenino">
+        <span class="persona__nombre">N1 Femenino</span>
+        <span class="persona__equipo">Luismi Montiel</span>
+      </button></li><li class="personas__persona" data-familia="Senior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="senior n1 masculino" data-nombre="N1 Masculino">
+        <span class="persona__nombre">N1 Masculino</span>
+        <span class="persona__equipo">Jose Esteba</span>
+      </button></li><li class="personas__persona" data-familia="Senior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="senior provincial femenino" data-nombre="Provincial Femenino">
+        <span class="persona__nombre">Provincial Femenino</span>
+        <span class="persona__equipo">Sergio Risoto</span>
+      </button></li><li class="personas__persona" data-familia="Senior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="senior provincial masculino a" data-nombre="Provincial Masculino">
+        <span class="persona__nombre">Provincial Masculino</span>
+        <span class="persona__equipo">Enrique López</span>
+      </button></li><li class="personas__persona" data-familia="Senior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="senior provincial masculino b" data-nombre="Provincial Masculino">
+        <span class="persona__nombre">Provincial Masculino</span>
+        <span class="persona__equipo">Juan Vasco</span>
+      </button></li><li class="personas__persona" data-familia="Senior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="senior sub22 femenino" data-nombre="Sub22 Femenino">
+        <span class="persona__nombre">Sub22 Femenino</span>
+        <span class="persona__equipo">Antoñipi Sánchez</span>
+      </button></li><li class="personas__persona" data-familia="Senior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="senior sub22 masculino" data-nombre="Sub22 Masculino">
+        <span class="persona__nombre">Sub22 Masculino</span>
+        <span class="persona__equipo">Antonio Navajas</span>
+      </button></li><li class="personas__persona" data-familia="Junior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="junior junior femenino" data-nombre="Junior Femenino">
+        <span class="persona__nombre">Junior Femenino</span>
+        <span class="persona__equipo">Ale García</span>
+      </button></li><li class="personas__persona" data-familia="Junior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="junior junior femenino 09 10" data-nombre="Junior Femenino 09-10">
+        <span class="persona__nombre">Junior Femenino 09-10</span>
+        <span class="persona__equipo">Antonio Sánchez</span>
+      </button></li><li class="personas__persona" data-familia="Junior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="junior junior masculino" data-nombre="Junior Masculino">
+        <span class="persona__nombre">Junior Masculino</span>
+        <span class="persona__equipo">Enrique López</span>
+      </button></li><li class="personas__persona" data-familia="Junior">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="junior junior masculino 09 10" data-nombre="Junior Masculino 09-10">
+        <span class="persona__nombre">Junior Masculino 09-10</span>
+        <span class="persona__equipo">Luis Diego</span>
+      </button></li><li class="personas__persona" data-familia="Cadete">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="cadete cadete femenino 11 12" data-nombre="Cadete Femenino 11-12">
+        <span class="persona__nombre">Cadete Femenino 11-12</span>
+        <span class="persona__equipo">Rubén Rus</span>
+      </button></li><li class="personas__persona" data-familia="Cadete">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="cadete cadete femenino 12" data-nombre="Cadete Femenino 12">
+        <span class="persona__nombre">Cadete Femenino 12</span>
+        <span class="persona__equipo">María Leal</span>
+      </button></li><li class="personas__persona" data-familia="Cadete">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="cadete cadete femenino a" data-nombre="Cadete Femenino">
+        <span class="persona__nombre">Cadete Femenino</span>
+        <span class="persona__equipo">Sergio Risoto</span>
+      </button></li><li class="personas__persona" data-familia="Cadete">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="cadete cadete masculino 11" data-nombre="Cadete Masculino 11">
+        <span class="persona__nombre">Cadete Masculino 11</span>
+        <span class="persona__equipo">Luis San Juan</span>
+      </button></li><li class="personas__persona" data-familia="Cadete">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="cadete cadete masculino 12" data-nombre="Cadete Masculino 12">
+        <span class="persona__nombre">Cadete Masculino 12</span>
+        <span class="persona__equipo">Cris Bazalo</span>
+      </button></li><li class="personas__persona" data-familia="Cadete">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="cadete cadete masculino 12 b" data-nombre="Cadete Masculino 12">
+        <span class="persona__nombre">Cadete Masculino 12</span>
+        <span class="persona__equipo">Carlos Moncada</span>
+      </button></li><li class="personas__persona" data-familia="Cadete">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="cadete cadete masculino a" data-nombre="Cadete Masculino">
+        <span class="persona__nombre">Cadete Masculino</span>
+        <span class="persona__equipo">Miki Ayllón</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil femenino 13" data-nombre="Infantil Femenino 13">
+        <span class="persona__nombre">Infantil Femenino 13</span>
+        <span class="persona__equipo">Luismi Montiel</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil femenino 13 b" data-nombre="Infantil Femenino 13">
+        <span class="persona__nombre">Infantil Femenino 13</span>
+        <span class="persona__equipo">Álvaro González</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil femenino 13 14" data-nombre="Infantil Femenino 13-14">
+        <span class="persona__nombre">Infantil Femenino 13-14</span>
+        <span class="persona__equipo">Rubén Pérez</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil femenino 14" data-nombre="Infantil Femenino 14">
+        <span class="persona__nombre">Infantil Femenino 14</span>
+        <span class="persona__equipo">Rubén Rus</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil masculino 13" data-nombre="Infantil Masculino 13">
+        <span class="persona__nombre">Infantil Masculino 13</span>
+        <span class="persona__equipo">Quivila</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil masculino 13 b" data-nombre="Infantil Masculino 13">
+        <span class="persona__nombre">Infantil Masculino 13</span>
+        <span class="persona__equipo">Dani Garrido</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil masculino 13 14" data-nombre="Infantil Masculino 13-14">
+        <span class="persona__nombre">Infantil Masculino 13-14</span>
+        <span class="persona__equipo">Ale Caser</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil masculino 14" data-nombre="Infantil Masculino 14">
+        <span class="persona__nombre">Infantil Masculino 14</span>
+        <span class="persona__equipo">Quivila</span>
+      </button></li><li class="personas__persona" data-familia="Infantil">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="infantil infantil masculino 14 b" data-nombre="Infantil Masculino 14">
+        <span class="persona__nombre">Infantil Masculino 14</span>
+        <span class="persona__equipo">Alberto Gómez</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket femenino 15" data-nombre="Minibasket Femenino 15">
+        <span class="persona__nombre">Minibasket Femenino 15</span>
+        <span class="persona__equipo">Javi Ariza</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket femenino 15 b" data-nombre="Minibasket Femenino 15">
+        <span class="persona__nombre">Minibasket Femenino 15</span>
+        <span class="persona__equipo">Cristi Oliver</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket femenino 16" data-nombre="Minibasket Femenino 16">
+        <span class="persona__nombre">Minibasket Femenino 16</span>
+        <span class="persona__equipo">Anita Muñoz</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket femenino 16 b" data-nombre="Minibasket Femenino 16">
+        <span class="persona__nombre">Minibasket Femenino 16</span>
+        <span class="persona__equipo">Laura Ruiz</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket femenino 17" data-nombre="Minibasket Femenino 17">
+        <span class="persona__nombre">Minibasket Femenino 17</span>
+        <span class="persona__equipo">Andrea Sánchez</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket masculino 15" data-nombre="Minibasket Masculino 15">
+        <span class="persona__nombre">Minibasket Masculino 15</span>
+        <span class="persona__equipo">Antonio García</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket masculino 15 b" data-nombre="Minibasket Masculino 15">
+        <span class="persona__nombre">Minibasket Masculino 15</span>
+        <span class="persona__equipo">Alejandro Sánchez</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket masculino 16" data-nombre="Minibasket Masculino 16">
+        <span class="persona__nombre">Minibasket Masculino 16</span>
+        <span class="persona__equipo">Mario Martínez</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket masculino 16 b" data-nombre="Minibasket Masculino 16">
+        <span class="persona__nombre">Minibasket Masculino 16</span>
+        <span class="persona__equipo">Aurora Sola</span>
+      </button></li><li class="personas__persona" data-familia="Minibasket">
+      <button class="persona persona--equipo persona--boton" type="button" data-elegir="minibasket minibasket masculino 17" data-nombre="Minibasket Masculino 17">
+        <span class="persona__nombre">Minibasket Masculino 17</span>
+        <span class="persona__equipo">Carlos Almarcha</span>
+      </button></li></ul>
+  <ul class="personas" data-personas><li class="personas__persona" data-tipo="equipo" data-busca="cadete femenino 11 12 cadete femenino fase previa grupo 1 cadete fase previa cadete" data-equipo="cadete cadete femenino 11 12" hidden>
+      <a class="persona persona--equipo" href="eq/cadete-femenino-11-12/">
+        <span class="persona__nombre"><span data-en="buscar">Cadete Femenino 11-12</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Rubén Rus</span><span data-en="equipo" hidden>Cadete - Fase Previa</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="cadete femenino 12 cadete femenino fase previa grupo 3 cadete fase previa cadete" data-equipo="cadete cadete femenino 12" hidden>
+      <a class="persona persona--equipo" href="eq/cadete-femenino-12/">
+        <span class="persona__nombre"><span data-en="buscar">Cadete Femenino 12</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">María Leal</span><span data-en="equipo" hidden>Cadete - Fase Previa</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="cadete femenino a cadete femenino campeonato andalucia cadete campeonato andalucia cadete" data-equipo="cadete cadete femenino a" hidden>
+      <a class="persona persona--equipo" href="eq/cadete-femenino-a/">
+        <span class="persona__nombre"><span data-en="buscar">Cadete Femenino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Sergio Risoto</span><span data-en="equipo" hidden>Cadete - Campeonato Andalucía</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="cadete masculino 11 cadete masculino plata grupo b cadete plata cadete" data-equipo="cadete cadete masculino 11" hidden>
+      <a class="persona persona--equipo" href="eq/cadete-masculino-11/">
+        <span class="persona__nombre"><span data-en="buscar">Cadete Masculino 11</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Luis San Juan</span><span data-en="equipo" hidden>Cadete - Plata</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="cadete masculino 12 cadete masculino oro grupo a cadete oro cadete" data-equipo="cadete cadete masculino 12" hidden>
+      <a class="persona persona--equipo" href="eq/cadete-masculino-12/">
+        <span class="persona__nombre"><span data-en="buscar">Cadete Masculino 12</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Cris Bazalo</span><span data-en="equipo" hidden>Cadete - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="cadete masculino 12 b cadete masculino 1er ano plata grupo a cadete 1er ano plata cadete" data-equipo="cadete cadete masculino 12 b" hidden>
+      <a class="persona persona--equipo" href="eq/cadete-masculino-12-b/">
+        <span class="persona__nombre"><span data-en="buscar">Cadete Masculino 12</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Carlos Moncada</span><span data-en="equipo" hidden>Cadete 1er Año - Plata</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="cadete masculino a cadete masculino campeonato andalucia grupo b cadete campeonato andalucia cadete" data-equipo="cadete cadete masculino a" hidden>
+      <a class="persona persona--equipo" href="eq/cadete-masculino-a/">
+        <span class="persona__nombre"><span data-en="buscar">Cadete Masculino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Miki Ayllón</span><span data-en="equipo" hidden>Cadete - Campeonato Andalucía</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil femenino 13 infantil femenino campeonato andalucia y cadete femenino 1er ano campeonato provincial infantil campeonato andalucia y cadete 1er ano campeonato provincial infantil" data-equipo="infantil infantil femenino 13" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-femenino-13/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Femenino 13</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Luismi Montiel</span><span data-en="equipo" hidden>Infantil - Campeonato Andalucía<br>Cadete 1er Año - Campeonato Provincial</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil femenino 13 b infantil femenino plata grupo b infantil plata infantil" data-equipo="infantil infantil femenino 13 b" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-femenino-13-b/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Femenino 13</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Álvaro González</span><span data-en="equipo" hidden>Infantil - Plata</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil femenino 13 14 infantil femenino plata grupo a infantil plata infantil" data-equipo="infantil infantil femenino 13 14" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-femenino-13-14/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Femenino 13-14</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Rubén Pérez</span><span data-en="equipo" hidden>Infantil - Plata</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil femenino 14 infantil femenino oro infantil oro infantil" data-equipo="infantil infantil femenino 14" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-femenino-14/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Femenino 14</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Rubén Rus</span><span data-en="equipo" hidden>Infantil - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil masculino 13 infantil masculino campeonato andalucia grupo b y cadete masculino 1er ano campeonato provincial infantil campeonato andalucia y cadete 1er ano campeonato provincial infantil" data-equipo="infantil infantil masculino 13" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-masculino-13/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Masculino 13</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Quivila</span><span data-en="equipo" hidden>Infantil - Campeonato Andalucía<br>Cadete 1er Año - Campeonato Provincial</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil masculino 13 b infantil masculino oro infantil oro infantil" data-equipo="infantil infantil masculino 13 b" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-masculino-13-b/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Masculino 13</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Dani Garrido</span><span data-en="equipo" hidden>Infantil - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil masculino 13 14 infantil masculino bronce grupo a infantil bronce infantil" data-equipo="infantil infantil masculino 13 14" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-masculino-13-14/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Masculino 13-14</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Ale Caser</span><span data-en="equipo" hidden>Infantil - Bronce</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil masculino 14 infantil masculino oro infantil oro infantil" data-equipo="infantil infantil masculino 14" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-masculino-14/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Masculino 14</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Quivila</span><span data-en="equipo" hidden>Infantil - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="infantil masculino 14 b infantil masculino 1er ano oro infantil 1er ano oro infantil" data-equipo="infantil infantil masculino 14 b" hidden>
+      <a class="persona persona--equipo" href="eq/infantil-masculino-14-b/">
+        <span class="persona__nombre"><span data-en="buscar">Infantil Masculino 14</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Alberto Gómez</span><span data-en="equipo" hidden>Infantil 1er Año - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="junior femenino junior femenino campeonato andalucia junior campeonato andalucia junior" data-equipo="junior junior femenino" hidden>
+      <a class="persona persona--equipo" href="eq/junior-femenino/">
+        <span class="persona__nombre"><span data-en="buscar">Junior Femenino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Ale García</span><span data-en="equipo" hidden>Junior - Campeonato Andalucía</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="junior femenino 09 10 junior femenino fase previa grupo b junior fase previa junior" data-equipo="junior junior femenino 09 10" hidden>
+      <a class="persona persona--equipo" href="eq/junior-femenino-09-10/">
+        <span class="persona__nombre"><span data-en="buscar">Junior Femenino 09-10</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Antonio Sánchez</span><span data-en="equipo" hidden>Junior - Fase Previa</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="junior masculino junior masculino campeonato andalucia junior campeonato andalucia junior" data-equipo="junior junior masculino" hidden>
+      <a class="persona persona--equipo" href="eq/junior-masculino/">
+        <span class="persona__nombre"><span data-en="buscar">Junior Masculino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Enrique López</span><span data-en="equipo" hidden>Junior - Campeonato Andalucía</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="junior masculino 09 10 junior masculino oro grupo a junior oro junior" data-equipo="junior junior masculino 09 10" hidden>
+      <a class="persona persona--equipo" href="eq/junior-masculino-09-10/">
+        <span class="persona__nombre"><span data-en="buscar">Junior Masculino 09-10</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Luis Diego</span><span data-en="equipo" hidden>Junior - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket femenino 15 minibasket femenino campeonato andalucia minibasket campeonato andalucia minibasket" data-equipo="minibasket minibasket femenino 15" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-femenino-15/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Femenino 15</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Javi Ariza</span><span data-en="equipo" hidden>Minibasket - Campeonato Andalucía</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket femenino 15 b minibasket femenino campeonato andalucia minibasket campeonato andalucia minibasket" data-equipo="minibasket minibasket femenino 15 b" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-femenino-15-b/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Femenino 15</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Cristi Oliver</span><span data-en="equipo" hidden>Minibasket - Campeonato Andalucía</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket femenino 16 minibasket femenino oro grupo a minibasket oro minibasket" data-equipo="minibasket minibasket femenino 16" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-femenino-16/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Femenino 16</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Anita Muñoz</span><span data-en="equipo" hidden>Minibasket - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket femenino 16 b minibasket femenino 1er ano oro minibasket 1er ano oro minibasket" data-equipo="minibasket minibasket femenino 16 b" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-femenino-16-b/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Femenino 16</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Laura Ruiz</span><span data-en="equipo" hidden>Minibasket 1er Año - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket femenino 17 minibasket femenino 1er ano oro minibasket 1er ano oro minibasket" data-equipo="minibasket minibasket femenino 17" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-femenino-17/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Femenino 17</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Andrea Sánchez</span><span data-en="equipo" hidden>Minibasket 1er Año - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket masculino 15 minibasket masculino campeonato andalucia minibasket campeonato andalucia minibasket" data-equipo="minibasket minibasket masculino 15" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-masculino-15/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Masculino 15</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Antonio García</span><span data-en="equipo" hidden>Minibasket - Campeonato Andalucía</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket masculino 15 b minibasket masculino bronce grupo b minibasket bronce minibasket" data-equipo="minibasket minibasket masculino 15 b" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-masculino-15-b/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Masculino 15</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Alejandro Sánchez</span><span data-en="equipo" hidden>Minibasket - Bronce</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket masculino 16 minibasket masculino oro grupo a minibasket oro minibasket" data-equipo="minibasket minibasket masculino 16" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-masculino-16/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Masculino 16</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Mario Martínez</span><span data-en="equipo" hidden>Minibasket - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket masculino 16 b minibasket masculino oro grupo b minibasket oro minibasket" data-equipo="minibasket minibasket masculino 16 b" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-masculino-16-b/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Masculino 16</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Aurora Sola</span><span data-en="equipo" hidden>Minibasket - Oro</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="minibasket masculino 17 minibasket masculino 1er ano campeonato provincial minibasket 1er ano campeonato provincial minibasket" data-equipo="minibasket minibasket masculino 17" hidden>
+      <a class="persona persona--equipo" href="eq/minibasket-masculino-17/">
+        <span class="persona__nombre"><span data-en="buscar">Minibasket Masculino 17</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Carlos Almarcha</span><span data-en="equipo" hidden>Minibasket 1er Año - Campeonato Provincial</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="n1 femenino liga n1 femenina grupo b liga n1 senior" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--equipo" href="eq/n1-femenino/">
+        <span class="persona__nombre"><span data-en="buscar">N1 Femenino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Luismi Montiel</span><span data-en="equipo" hidden>Liga N1</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="n1 masculino liga n1 masculina grupo c liga n1 senior" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--equipo" href="eq/n1-masculino/">
+        <span class="persona__nombre"><span data-en="buscar">N1 Masculino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Jose Esteba</span><span data-en="equipo" hidden>Liga N1</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="provincial femenino senior provincial femenino senior provincial senior" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--equipo" href="eq/provincial-femenino/">
+        <span class="persona__nombre"><span data-en="buscar">Provincial Femenino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Sergio Risoto</span><span data-en="equipo" hidden>Sénior Provincial</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="provincial masculino a senior provincial masculino grupo b senior provincial senior" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--equipo" href="eq/provincial-masculino-a/">
+        <span class="persona__nombre"><span data-en="buscar">Provincial Masculino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Enrique López</span><span data-en="equipo" hidden>Sénior Provincial</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="provincial masculino b senior provincial masculino grupo b senior provincial senior" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--equipo" href="eq/provincial-masculino-b/">
+        <span class="persona__nombre"><span data-en="buscar">Provincial Masculino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Juan Vasco</span><span data-en="equipo" hidden>Sénior Provincial</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="sub22 femenino senior provincial femenino senior provincial senior" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--equipo" href="eq/sub22-femenino/">
+        <span class="persona__nombre"><span data-en="buscar">Sub22 Femenino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Antoñipi Sánchez</span><span data-en="equipo" hidden>Sénior Provincial</span></span>
+      </a></li><li class="personas__persona" data-tipo="equipo" data-busca="sub22 masculino senior u22 masculino grupo b senior u22 senior" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--equipo" href="eq/sub22-masculino/">
+        <span class="persona__nombre"><span data-en="buscar">Sub22 Masculino</span><span data-en="equipo" hidden>Wrapped del equipo</span></span>
+        <span class="persona__equipo"><span data-en="buscar">Antonio Navajas</span><span data-en="equipo" hidden>Sénior U22</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="alberto gomez montanez alberto gomez" data-equipo="infantil infantil masculino 14 b" hidden>
+      <a class="persona" href="e/alberto-gomez-montanez/">
+        <span class="persona__nombre">Alberto Gómez</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Masculino 14</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="alejandro casermeiro gomez ale caser" data-equipo="infantil infantil masculino 13 14" hidden>
+      <a class="persona" href="e/alejandro-casermeiro-gomez/">
+        <span class="persona__nombre">Ale Caser</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Masculino 13-14</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="alejandro garcia rebollo ale garcia" data-equipo="junior junior femenino" hidden>
+      <a class="persona" href="e/alejandro-garcia-rebollo/">
+        <span class="persona__nombre">Ale García</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Junior Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="alejandro sanchez lamor alejandro sanchez" data-equipo="minibasket minibasket masculino 15 b" hidden>
+      <a class="persona" href="e/alejandro-sanchez-lamor/">
+        <span class="persona__nombre">Alejandro Sánchez</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Masculino 15</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="alvaro gonzalez albarracin alvaro gonzalez" data-equipo="infantil infantil femenino 13 b" hidden>
+      <a class="persona" href="e/alvaro-gonzalez-albarracin/">
+        <span class="persona__nombre">Álvaro González</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Femenino 13</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="ana del carmen munoz romero anita munoz" data-equipo="minibasket minibasket femenino 16" hidden>
+      <a class="persona" href="e/ana-del-carmen-munoz-romero/">
+        <span class="persona__nombre">Anita Muñoz</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Femenino 16</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="andrea maria sanchez reina andrea sanchez" data-equipo="minibasket minibasket femenino 17" hidden>
+      <a class="persona" href="e/andrea-maria-sanchez-reina/">
+        <span class="persona__nombre">Andrea Sánchez</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Femenino 17</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="antonio francisco sanchez perez antonipi sanchez" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona" href="e/antonio-francisco-sanchez-perez/">
+        <span class="persona__nombre">Antoñipi Sánchez</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="antonio garcia aguilar antonio garcia" data-equipo="minibasket minibasket masculino 15" hidden>
+      <a class="persona" href="e/antonio-garcia-aguilar/">
+        <span class="persona__nombre">Antonio García</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Masculino 15</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="antonio navajas benitez antonio navajas" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona" href="e/antonio-navajas-benitez/">
+        <span class="persona__nombre">Antonio Navajas</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="aurora sola millan aurora sola" data-equipo="minibasket minibasket masculino 16 b" hidden>
+      <a class="persona" href="e/aurora-sola-millan/">
+        <span class="persona__nombre">Aurora Sola</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Masculino 16</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="carlos almarcha navarro carlos almarcha" data-equipo="minibasket minibasket masculino 17" hidden>
+      <a class="persona" href="e/carlos-almarcha-navarro/">
+        <span class="persona__nombre">Carlos Almarcha</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Masculino 17</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="carlos moncada cabra carlos moncada" data-equipo="cadete cadete masculino 12 b" hidden>
+      <a class="persona" href="e/carlos-moncada-cabra/">
+        <span class="persona__nombre">Carlos Moncada</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Cadete Masculino 12</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="cristina bazalo castro cris bazalo" data-equipo="cadete cadete masculino 12" hidden>
+      <a class="persona" href="e/cristina-bazalo-castro/">
+        <span class="persona__nombre">Cris Bazalo</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Cadete Masculino 12</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="cristina oliver jimenez cristi oliver" data-equipo="minibasket minibasket femenino 15 b" hidden>
+      <a class="persona" href="e/cristina-oliver-jimenez/">
+        <span class="persona__nombre">Cristi Oliver</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Femenino 15</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="daniel garrido leiva dani garrido" data-equipo="infantil infantil masculino 13 b" hidden>
+      <a class="persona" href="e/daniel-garrido-leiva/">
+        <span class="persona__nombre">Dani Garrido</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Masculino 13</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="fernando caceres medina juan vasco" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona" href="e/fernando-caceres-medina/">
+        <span class="persona__nombre">Juan Vasco</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="javier ariza soria javi ariza" data-equipo="minibasket minibasket femenino 15" hidden>
+      <a class="persona" href="e/javier-ariza-soria/">
+        <span class="persona__nombre">Javi Ariza</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Femenino 15</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="jose antonio esteba garcia jose esteba" data-equipo="senior n1 masculino" hidden>
+      <a class="persona" href="e/jose-antonio-esteba-garcia/">
+        <span class="persona__nombre">Jose Esteba</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="jose antonio sanchez martin antonio sanchez" data-equipo="junior junior femenino 09 10" hidden>
+      <a class="persona" href="e/jose-antonio-sanchez-martin/">
+        <span class="persona__nombre">Antonio Sánchez</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Junior Femenino 09-10</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="jose enrique lopez romero enrique lopez" data-equipo="junior junior masculino" hidden>
+      <a class="persona" href="e/jose-enrique-lopez-romero/junior-masculino/">
+        <span class="persona__nombre">Enrique López</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Junior Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="jose enrique lopez romero enrique lopez" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona" href="e/jose-enrique-lopez-romero/provincial-masculino-a/">
+        <span class="persona__nombre">Enrique López</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="jose maria sanchez quivila quivila" data-equipo="infantil infantil masculino 13" hidden>
+      <a class="persona" href="e/jose-maria-sanchez-quivila/infantil-masculino-13/">
+        <span class="persona__nombre">Quivila</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Masculino 13</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="jose maria sanchez quivila quivila" data-equipo="infantil infantil masculino 14" hidden>
+      <a class="persona" href="e/jose-maria-sanchez-quivila/infantil-masculino-14/">
+        <span class="persona__nombre">Quivila</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Masculino 14</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="laura ruiz sanchez laura ruiz" data-equipo="minibasket minibasket femenino 16 b" hidden>
+      <a class="persona" href="e/laura-ruiz-sanchez/">
+        <span class="persona__nombre">Laura Ruiz</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Femenino 16</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="luis diego cobas luis diego" data-equipo="junior junior masculino 09 10" hidden>
+      <a class="persona" href="e/luis-diego-cobas/">
+        <span class="persona__nombre">Luis Diego</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Junior Masculino 09-10</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="luis miguel montiel paz luismi montiel" data-equipo="infantil infantil femenino 13" hidden>
+      <a class="persona" href="e/luis-miguel-montiel-paz/infantil-femenino-13/">
+        <span class="persona__nombre">Luismi Montiel</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Femenino 13</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="luis miguel montiel paz luismi montiel" data-equipo="senior n1 femenino" hidden>
+      <a class="persona" href="e/luis-miguel-montiel-paz/n1-femenino/">
+        <span class="persona__nombre">Luismi Montiel</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="luis san juan queipo de llano luis san juan" data-equipo="cadete cadete masculino 11" hidden>
+      <a class="persona" href="e/luis-san-juan-queipo-de-llano/">
+        <span class="persona__nombre">Luis San Juan</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Cadete Masculino 11</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="maria leal ruiz maria leal" data-equipo="cadete cadete femenino 12" hidden>
+      <a class="persona" href="e/maria-leal-ruiz/">
+        <span class="persona__nombre">María Leal</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Cadete Femenino 12</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="mario martinez campuzano mario martinez" data-equipo="minibasket minibasket masculino 16" hidden>
+      <a class="persona" href="e/mario-martinez-campuzano/">
+        <span class="persona__nombre">Mario Martínez</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Minibasket Masculino 16</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="miguel angel ayllon gomez miki ayllon" data-equipo="cadete cadete masculino a" hidden>
+      <a class="persona" href="e/miguel-angel-ayllon-gomez/">
+        <span class="persona__nombre">Miki Ayllón</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Cadete Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="ruben perez cano ruben perez" data-equipo="infantil infantil femenino 13 14" hidden>
+      <a class="persona" href="e/ruben-perez-cano/">
+        <span class="persona__nombre">Rubén Pérez</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Femenino 13-14</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="ruben rus rojo ruben rus" data-equipo="cadete cadete femenino 11 12" hidden>
+      <a class="persona" href="e/ruben-rus-rojo/cadete-femenino-11-12/">
+        <span class="persona__nombre">Rubén Rus</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Cadete Femenino 11-12</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="ruben rus rojo ruben rus" data-equipo="infantil infantil femenino 14" hidden>
+      <a class="persona" href="e/ruben-rus-rojo/infantil-femenino-14/">
+        <span class="persona__nombre">Rubén Rus</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Infantil Femenino 14</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="sergio risoto villegas sergio risoto" data-equipo="cadete cadete femenino a" hidden>
+      <a class="persona" href="e/sergio-risoto-villegas/cadete-femenino-a/">
+        <span class="persona__nombre">Sergio Risoto</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Cadete Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="entrenador" data-busca="sergio risoto villegas sergio risoto" data-equipo="senior provincial femenino" hidden>
+      <a class="persona" href="e/sergio-risoto-villegas/provincial-femenino/">
+        <span class="persona__nombre">Sergio Risoto</span>
+        <span class="persona__equipo">Entrenador<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="adolfo manuel ripoll espejo adolfo manuel ripoll espejo" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/adolfo-manuel-ripoll-espejo/">
+        <span class="persona__nombre">Adolfo Manuel Ripoll Espejo</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="aitana nuevo garcia aitana nuevo garcia" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/aitana-nuevo-garcia/provincial-femenino/">
+        <span class="persona__nombre">Aitana Nuevo García</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="alberto castillo aneas alberto castillo aneas" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/alberto-castillo-aneas/">
+        <span class="persona__nombre">Alberto Castillo Aneas</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="alberto ruiz bautista alberto ruiz bautista" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/alberto-ruiz-bautista/">
+        <span class="persona__nombre">Alberto Ruiz Bautista</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="alejandra burgos belgrano alejandra burgos belgrano" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/alejandra-burgos-belgrano/">
+        <span class="persona__nombre">Alejandra Burgos Belgrano</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="alejandro daniel bortolussi saluzzo alejandro daniel bortolussi saluzzo" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/alejandro-daniel-bortolussi-saluzzo/">
+        <span class="persona__nombre">Alejandro Daniel Bortolussi Saluzzo</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="alejandro del pozo navas alejandro del pozo navas" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/alejandro-del-pozo-navas/">
+        <span class="persona__nombre">Alejandro Del Pozo Navas</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="alejandro fernandez guzman alejandro fernandez guzman" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/alejandro-fernandez-guzman/">
+        <span class="persona__nombre">Alejandro Fernández Guzmán</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="alejandro navajas benitez alejandro navajas benitez" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/alejandro-navajas-benitez/">
+        <span class="persona__nombre">Alejandro Navajas Benítez</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="alicia arrabal haro alicia arrabal haro" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/alicia-arrabal-haro/">
+        <span class="persona__nombre">Alicia Arrabal Haro</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="ana anaya romero ana anaya romero" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/ana-anaya-romero/">
+        <span class="persona__nombre">Ana Anaya Romero</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="andrea gutierrez sandonis andrea gutierrez sandonis" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/andrea-gutierrez-sandonis/">
+        <span class="persona__nombre">Andrea Gutiérrez Sandonis</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="andrea rodriguez ordinana andrea rodriguez ordinana" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/andrea-rodriguez-ordinana/">
+        <span class="persona__nombre">Andrea Rodríguez Ordiñana</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="andrea sanchez reina andrea sanchez reina" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/andrea-sanchez-reina/">
+        <span class="persona__nombre">Andrea Sánchez Reina</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="andres martinez servetto andres martinez servetto" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/andres-martinez-servetto/">
+        <span class="persona__nombre">Andrés Martínez Servetto</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="andres nicolas pimentel garcia andres nicolas pimentel garcia" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/andres-nicolas-pimentel-garcia/">
+        <span class="persona__nombre">Andrés Nicolás Pimentel García</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="angel paz ruiz angel paz ruiz" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/angel-paz-ruiz/">
+        <span class="persona__nombre">Ángel Paz Ruiz</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="antonio garcia aparicio antonio garcia aparicio" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/antonio-garcia-aparicio/">
+        <span class="persona__nombre">Antonio García Aparicio</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="antonio meras ramirez antonio meras ramirez" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/antonio-meras-ramirez/">
+        <span class="persona__nombre">Antonio Meras Ramírez</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="arturs krasts arturs krasts" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/arturs-krasts/">
+        <span class="persona__nombre">Arturs Krasts</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="blanca povea infante blanca povea infante" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/blanca-povea-infante/">
+        <span class="persona__nombre">Blanca Povea Infante</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="carlos david abuin rodriguez carlos david abuin rodriguez" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/carlos-david-abuin-rodriguez/">
+        <span class="persona__nombre">Carlos David Abuín Rodríguez</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="carlos moncada cabra carlos moncada cabra" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/carlos-moncada-cabra/">
+        <span class="persona__nombre">Carlos Moncada Cabra</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="carolina olmedo bandera carolina olmedo bandera" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/carolina-olmedo-bandera/">
+        <span class="persona__nombre">Carolina Olmedo Bandera</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="cristian lopez moreno cristian lopez moreno" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/cristian-lopez-moreno/">
+        <span class="persona__nombre">Cristian López Moreno</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="daniel ortiz gonzalez daniel ortiz gonzalez" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/daniel-ortiz-gonzalez/sub22-masculino/">
+        <span class="persona__nombre">Daniel Ortiz González</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="daniel perez arguelles daniel perez arguelles" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/daniel-perez-arguelles/">
+        <span class="persona__nombre">Daniel Pérez Argüelles</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="eduardo de la torre galache eduardo de la torre galache" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/eduardo-de-la-torre-galache/">
+        <span class="persona__nombre">Eduardo De la Torre Galache</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="elisa pimentel moran elisa pimentel moran" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/elisa-pimentel-moran/">
+        <span class="persona__nombre">Elisa Pimentel Morán</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="enrique pena briales enrique pena briales" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/enrique-pena-briales/">
+        <span class="persona__nombre">Enrique Peña Briales</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="ernesto pimentel garcia ernesto pimentel garcia" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/ernesto-pimentel-garcia/">
+        <span class="persona__nombre">Ernesto Pimentel García</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="estela mancera romero estela mancera romero" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/estela-mancera-romero/">
+        <span class="persona__nombre">Estela Mancera Romero</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="fernando caceres medina fernando caceres medina" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/fernando-caceres-medina/">
+        <span class="persona__nombre">Fernando Cáceres Medina</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="francisco montiel rodriguz francisco montiel rodriguz" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/francisco-montiel-rodriguz/">
+        <span class="persona__nombre">Francisco Montiel Rodríguz</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="francisco moreno fernandez francisco moreno fernandez" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/francisco-moreno-fernandez/">
+        <span class="persona__nombre">Francisco Moreno Fernández</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="gema camas garcia gema camas garcia" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/gema-camas-garcia/">
+        <span class="persona__nombre">Gema Camas García</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="guillermo gomez gallego guillermo gomez gallego" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/guillermo-gomez-gallego/">
+        <span class="persona__nombre">Guillermo Gómez Gallego</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="guillermo lopez blazquez guillermo lopez blazquez" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/guillermo-lopez-blazquez/">
+        <span class="persona__nombre">Guillermo López Blázquez</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="guillermo rubio vergara guillermo rubio vergara" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/guillermo-rubio-vergara/">
+        <span class="persona__nombre">Guillermo Rubio Vergara</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="helena mendoza gonzalez helena mendoza gonzalez" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/helena-mendoza-gonzalez/sub22-femenino/">
+        <span class="persona__nombre">Helena Mendoza González</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="ignacio folgueiras campos ignacio folgueiras campos" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/ignacio-folgueiras-campos/">
+        <span class="persona__nombre">Ignacio Folgueiras Campos</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="ignacio martin arroyo ignacio martin arroyo" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/ignacio-martin-arroyo/">
+        <span class="persona__nombre">Ignacio Martín Arroyo</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="ignacio romero rueda ignacio romero rueda" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/ignacio-romero-rueda/">
+        <span class="persona__nombre">Ignacio Romero Rueda</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="igor budisavljevic igor budisavljevic" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/igor-budisavljevic/">
+        <span class="persona__nombre">Igor Budisavljevic</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="isabel de la torre gil delgado isabel de la torre gil delgado" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/isabel-de-la-torre-gil-delgado/">
+        <span class="persona__nombre">Isabel De la Torre Gil-Delgado</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jacinto barrera requena jacinto barrera requena" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/jacinto-barrera-requena/">
+        <span class="persona__nombre">Jacinto Barrera Requena</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jaime casado torres jaime casado torres" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/jaime-casado-torres/">
+        <span class="persona__nombre">Jaime Casado Torres</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jaime martin lerena jaime martin lerena" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/jaime-martin-lerena/">
+        <span class="persona__nombre">Jaime Martín Lerena</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jaime martinez servetto jaime martinez servetto" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/jaime-martinez-servetto/">
+        <span class="persona__nombre">Jaime Martínez Servetto</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jaime pozo perez jaime pozo perez" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/jaime-pozo-perez/">
+        <span class="persona__nombre">Jaime Pozo Pérez</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="javier diez montesinos javier diez montesinos" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/javier-diez-montesinos/">
+        <span class="persona__nombre">Javier Díez Montesinos</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="javier jimenez heredia javier jimenez heredia" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/javier-jimenez-heredia/">
+        <span class="persona__nombre">Javier Jiménez Heredia</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jose antonio montanez garcia jose antonio montanez garcia" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/jose-antonio-montanez-garcia/">
+        <span class="persona__nombre">José Antonio Montañez García</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jose antonio redondo aviles jose antonio redondo aviles" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/jose-antonio-redondo-aviles/">
+        <span class="persona__nombre">José Antonio Redondo Avilés</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jose antonio rojas martin jose antonio rojas martin" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/jose-antonio-rojas-martin/">
+        <span class="persona__nombre">José Antonio Rojas Martín</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jose diego munoz rodriguez jose diego munoz rodriguez" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/jose-diego-munoz-rodriguez/">
+        <span class="persona__nombre">José Diego Muñoz Rodríguez</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="jose manuel garcia vergara jose manuel garcia vergara" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/jose-manuel-garcia-vergara/">
+        <span class="persona__nombre">José Manuel García Vergara</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="juan castillo campos juan castillo campos" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/juan-castillo-campos/">
+        <span class="persona__nombre">Juan Castillo Campos</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="juan vasco trabado juan vasco trabado" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/juan-vasco-trabado/">
+        <span class="persona__nombre">Juan Vasco Trabado</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="julia perez morales julia perez morales" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/julia-perez-morales/sub22-femenino/">
+        <span class="persona__nombre">Julia Pérez Morales</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="laura gonzalez nogueira laura gonzalez nogueira" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/laura-gonzalez-nogueira/">
+        <span class="persona__nombre">Laura González Nogueira</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="laura granizo navas laura granizo navas" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/laura-granizo-navas/">
+        <span class="persona__nombre">Laura Granizo Navas</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="laura pimentel moran laura pimentel moran" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/laura-pimentel-moran/">
+        <span class="persona__nombre">Laura Pimentel Morán</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="leire zapata navarro leire zapata navarro" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/leire-zapata-navarro/">
+        <span class="persona__nombre">Leire Zapata Navarro</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="luis maria marin gonzalez luis maria marin gonzalez" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/luis-maria-marin-gonzalez/">
+        <span class="persona__nombre">Luis María Marín González</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="manuela del carmen dorado navarro manuela del carmen dorado navarro" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/manuela-del-carmen-dorado-navarro/">
+        <span class="persona__nombre">Manuela del Carmen Dorado Navarro</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria de la luz rodriguez jimenez maria de la luz rodriguez jimenez" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-de-la-luz-rodriguez-jimenez/">
+        <span class="persona__nombre">María de la Luz Rodríguez Jiménez</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria del carmen sanchez villatoro maria del carmen sanchez villatoro" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-del-carmen-sanchez-villatoro/">
+        <span class="persona__nombre">María del Carmen Sánchez Villatoro</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria leal ruiz maria leal ruiz" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-leal-ruiz/">
+        <span class="persona__nombre">María Leal Ruiz</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria linares montanez maria linares montanez" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-linares-montanez/">
+        <span class="persona__nombre">María Linares Montañez</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria lopez figuerola maria lopez figuerola" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-lopez-figuerola/">
+        <span class="persona__nombre">María López Figuerola</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria martinez gonzalez maria martinez gonzalez" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-martinez-gonzalez/">
+        <span class="persona__nombre">María Martínez González</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria pena luque maria pena luque" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-pena-luque/">
+        <span class="persona__nombre">María Peña Luque</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria ramos garcia maria ramos garcia" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-ramos-garcia/">
+        <span class="persona__nombre">María Ramos García</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="maria teresa de la torre galache maria teresa de la torre galache" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/maria-teresa-de-la-torre-galache/">
+        <span class="persona__nombre">María Teresa De la Torre Galache</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="marina povea infante marina povea infante" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/marina-povea-infante/sub22-femenino/">
+        <span class="persona__nombre">Marina Povea Infante</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="marina torro fernandez marina torro fernandez" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/marina-torro-fernandez/">
+        <span class="persona__nombre">Marina Torró Fernández</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="mario bonacasa munoz mario bonacasa munoz" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/mario-bonacasa-munoz/">
+        <span class="persona__nombre">Mario Bonacasa Muñoz</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="mario de blas landaluce mario de blas landaluce" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/mario-de-blas-landaluce/">
+        <span class="persona__nombre">Mario De Blas Landaluce</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="mario garcia alvarez mario garcia alvarez" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/mario-garcia-alvarez/">
+        <span class="persona__nombre">Mario García Álvarez</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="mario garcia jimenez mario garcia jimenez" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/mario-garcia-jimenez/">
+        <span class="persona__nombre">Mario García Jiménez</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="mario lopez picon mario lopez picon" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/mario-lopez-picon/">
+        <span class="persona__nombre">Mario López Picón</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="mario rando martos mario rando martos" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/mario-rando-martos/provincial-masculino-a/">
+        <span class="persona__nombre">Mario Rando Martos</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="marta bandres gonzalez marta bandres gonzalez" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/marta-bandres-gonzalez/sub22-femenino/">
+        <span class="persona__nombre">Marta Bandrés González</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="marta santiago fernandez marta santiago fernandez" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/marta-santiago-fernandez/">
+        <span class="persona__nombre">Marta Santiago Fernández</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="miguel bernier bonilla miguel bernier bonilla" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/miguel-bernier-bonilla/">
+        <span class="persona__nombre">Miguel Bernier Bonilla</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="mireya garcia villalba mireya garcia villalba" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/mireya-garcia-villalba/">
+        <span class="persona__nombre">Mireya García Villalba</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="nicolas lundahl ciano petersen nicolas lundahl ciano petersen" data-equipo="senior provincial masculino b" hidden>
+      <a class="persona persona--jugador" href="j/nicolas-lundahl-ciano-petersen/">
+        <span class="persona__nombre">Nicolás Lundahl Ciano Petersen</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="pablo botella amaya pablo botella amaya" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/pablo-botella-amaya/">
+        <span class="persona__nombre">Pablo Botella Amaya</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="pablo garrido leiva pablo garrido leiva" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/pablo-garrido-leiva/">
+        <span class="persona__nombre">Pablo Garrido Leiva</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="pablo moncada medina pablo moncada medina" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/pablo-moncada-medina/">
+        <span class="persona__nombre">Pablo Moncada Medina</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="pablo suarez santana pablo suarez santana" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/pablo-suarez-santana/">
+        <span class="persona__nombre">Pablo Suárez Santana</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="paula martinez campuzano paula martinez campuzano" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/paula-martinez-campuzano/">
+        <span class="persona__nombre">Paula Martínez Campuzano</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="pepe aranda rios pepe aranda rios" data-equipo="senior sub22 masculino" hidden>
+      <a class="persona persona--jugador" href="j/pepe-aranda-rios/">
+        <span class="persona__nombre">Pepe Aranda Ríos</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Sub22 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="roberta oyeyemi oworu boris roberta oyeyemi oworu boris" data-equipo="senior provincial femenino" hidden>
+      <a class="persona persona--jugador" href="j/roberta-oyeyemi-oworu-boris/">
+        <span class="persona__nombre">Roberta Oyeyemi Oworu Boris</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Provincial Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="rocio garcia garcia rocio garcia garcia" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/rocio-garcia-garcia/">
+        <span class="persona__nombre">Rocío García García</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="rodrigo moncada cabra rodrigo moncada cabra" data-equipo="senior provincial masculino a" hidden>
+      <a class="persona persona--jugador" href="j/rodrigo-moncada-cabra/">
+        <span class="persona__nombre">Rodrigo Moncada Cabra</span>
+        <span class="persona__equipo">Jugador<span data-en="buscar"> del Provincial Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-busca="sandra lopez jimenez sandra lopez jimenez" data-equipo="senior sub22 femenino" hidden>
+      <a class="persona persona--jugador" href="j/sandra-lopez-jimenez/">
+        <span class="persona__nombre">Sandra López Jiménez</span>
+        <span class="persona__equipo">Jugadora<span data-en="buscar"> del Sub22 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-sube data-busca="helena mendoza gonzalez helena mendoza gonzalez" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/helena-mendoza-gonzalez/n1-femenino/">
+        <span class="persona__nombre">Helena Mendoza González</span>
+        <span class="persona__equipo">Jugadora<span data-en="equipo" hidden> del Sub22 Femenino</span><span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-sube data-busca="marta bandres gonzalez marta bandres gonzalez" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/marta-bandres-gonzalez/n1-femenino/">
+        <span class="persona__nombre">Marta Bandrés González</span>
+        <span class="persona__equipo">Jugadora<span data-en="equipo" hidden> del Sub22 Femenino</span><span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-sube data-busca="marina povea infante marina povea infante" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/marina-povea-infante/n1-femenino/">
+        <span class="persona__nombre">Marina Povea Infante</span>
+        <span class="persona__equipo">Jugadora<span data-en="equipo" hidden> del Sub22 Femenino</span><span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-sube data-busca="julia perez morales julia perez morales" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/julia-perez-morales/n1-femenino/">
+        <span class="persona__nombre">Julia Pérez Morales</span>
+        <span class="persona__equipo">Jugadora<span data-en="equipo" hidden> del Sub22 Femenino</span><span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-sube data-busca="daniel ortiz gonzalez daniel ortiz gonzalez" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/daniel-ortiz-gonzalez/n1-masculino/">
+        <span class="persona__nombre">Daniel Ortiz González</span>
+        <span class="persona__equipo">Jugador<span data-en="equipo" hidden> del Sub22 Masculino</span><span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-sube data-busca="aitana nuevo garcia aitana nuevo garcia" data-equipo="senior n1 femenino" hidden>
+      <a class="persona persona--jugador" href="j/aitana-nuevo-garcia/n1-femenino/">
+        <span class="persona__nombre">Aitana Nuevo García</span>
+        <span class="persona__equipo">Jugadora<span data-en="equipo" hidden> del Provincial Femenino</span><span data-en="buscar"> del N1 Femenino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-sube data-busca="mario rando martos mario rando martos" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/mario-rando-martos/n1-masculino/">
+        <span class="persona__nombre">Mario Rando Martos</span>
+        <span class="persona__equipo">Jugador<span data-en="equipo" hidden> del Provincial Masculino</span><span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li><li class="personas__persona" data-tipo="jugador" data-sube data-busca="arthur krasts latvijas arthur krasts latvijas" data-equipo="senior n1 masculino" hidden>
+      <a class="persona persona--jugador" href="j/arthur-krasts-latvijas/">
+        <span class="persona__nombre">Arthur Krasts Latvijas</span>
+        <span class="persona__equipo">Jugador<span data-en="equipo" hidden> (cantera)</span><span data-en="buscar"> del N1 Masculino</span></span>
+      </a></li></ul>
+  <p class="personas__vacio" data-vacio hidden>Nadie con ese nombre. Prueba con el apellido.</p>
+  </div>
+  <footer class="portada-pie">Datos deportivos públicos de la federación. Sin registro ni cookies.</footer>
+</main>
+<script type="module" src="js/portada.js"></script>
+</body>
+</html>

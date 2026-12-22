@@ -1,0 +1,186 @@
+/* Lo que va fuera de lo que se comparte y el resumen final (Luismi, 22-12):
+   - la barra de la historia, DEBAJO de las láminas (compartir el vídeo, copiar el enlace, volver a empezar
+     y buscar): no forma parte de la imagen ni del vídeo;
+   - bajo el cromo, la tarjeta con el resto de las insignias, en el hueco que dejaban los botones. */
+:root {
+  --historia-barra-alto: 3.75rem;
+  --historia-accion-lado: 2.75rem;
+  --historia-accion-fondo: var(--lamina-crema-fondo);
+  --historia-accion-texto: #ffffff;
+  --historia-accion-borde: color-mix(in oklab, #ffffff 35%, transparent);
+  --historia-accion-texto-principal: var(--lamina-crema-texto);
+  --historia-accion-hover: color-mix(in oklab, #ffffff 12%, transparent);
+  --cromo-insignias-lado: 1.75rem;
+  --cromo-insignias-icono-lado: 0.9rem;
+  --cromo-insignias-lado-compacto: 1.4rem;
+  --insignias-lado-compacto: 2.5rem;
+  --insignias-icono-lado-compacto: 1.25rem;
+  --insignias-lado-dos: 2rem;
+  --insignias-icono-lado-dos: 1rem;
+}
+
+.historia__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  inline-size: 100%;
+  block-size: var(--historia-barra-alto);
+  padding-inline: var(--sp-8px);
+  box-sizing: border-box;
+}
+
+@media (width > 34rem) {
+  /* Del ancho del marco (9:16 de su alto). */
+  .historia__acciones {
+    inline-size: min(var(--historia-ancho-hasta), calc((100dvh - var(--sp-48px) - var(--historia-barra-alto)) * 9 / 16));
+    padding-inline: 0;
+  }
+}
+
+.historia__accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8px);
+  min-inline-size: var(--historia-accion-lado);
+  min-block-size: var(--historia-accion-lado);
+  padding: 0;
+  border: 1px solid var(--historia-accion-borde);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--historia-accion-texto);
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.historia__accion:hover {
+  background: var(--historia-accion-hover);
+}
+
+.historia__accion:focus-visible {
+  outline: 2px solid var(--historia-accion-texto);
+  outline-offset: 2px;
+}
+
+.historia__accion--principal {
+  flex: 1;
+  padding-inline: var(--sp-16px);
+  border-color: var(--historia-accion-fondo);
+  background: var(--historia-accion-fondo);
+  color: var(--historia-accion-texto-principal);
+}
+
+.historia__accion--principal:hover {
+  background: var(--historia-accion-fondo);
+  filter: brightness(1.08);
+}
+
+/* El resto de las insignias, bajo el cromo y con su mismo aire. */
+.cromo-insignias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-8px) var(--sp-12px);
+  margin: var(--sp-12px) 0 0;
+  padding: var(--sp-12px) var(--sp-16px);
+  border: 2px solid var(--cromo-marco-blanco);
+  border-radius: var(--cromo-radio);
+  background: var(--cromo-fondo);
+  list-style: none;
+}
+
+.cromo-insignias__insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8px);
+}
+
+.insignia__escudo--mini {
+  inline-size: var(--cromo-insignias-lado);
+  block-size: var(--cromo-insignias-lado);
+}
+
+.insignia__escudo--mini .icono {
+  inline-size: var(--cromo-insignias-icono-lado);
+  block-size: var(--cromo-insignias-icono-lado);
+}
+
+.cromo-insignias__nombre {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--t-sm);
+  text-transform: uppercase;
+  color: var(--cromo-oro);
+}
+
+.cromo-insignias--muchas {
+  gap: var(--sp-4px) var(--sp-8px);
+  padding-block: var(--sp-8px);
+}
+
+.cromo-insignias--muchas .insignia__escudo--mini {
+  inline-size: var(--cromo-insignias-lado-compacto);
+  block-size: var(--cromo-insignias-lado-compacto);
+}
+
+.cromo-insignias--muchas .cromo-insignias__nombre {
+  font-size: var(--t-xs);
+}
+
+/* Con más de 7 insignias, la lámina deja el nombre y el dato, sin la línea de contexto: así cabe. */
+.insignias--muchas {
+  gap: var(--sp-8px);
+}
+
+.insignias--muchas .insignia__escudo {
+  grid-row: span 2;
+  inline-size: var(--insignias-lado-compacto);
+  block-size: var(--insignias-lado-compacto);
+}
+
+.insignias--muchas .insignia__escudo .icono {
+  inline-size: var(--insignias-icono-lado-compacto);
+  block-size: var(--insignias-icono-lado-compacto);
+}
+
+.insignias--muchas .insignia__nota {
+  display: none;
+}
+
+/* Más de 10 (solo Mario García, con 12, de 183): en dos columnas, todo más pequeño (Luismi, 22-12). */
+.insignias--dos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-12px) var(--sp-8px);
+}
+
+.insignias--dos .insignia {
+  column-gap: var(--sp-8px);
+}
+
+.insignias--dos .insignia__escudo {
+  inline-size: var(--insignias-lado-dos);
+  block-size: var(--insignias-lado-dos);
+}
+
+.insignias--dos .insignia__escudo .icono {
+  inline-size: var(--insignias-icono-lado-dos);
+  block-size: var(--insignias-icono-lado-dos);
+}
+
+.insignias--dos .insignia__nombre {
+  font-size: var(--t-sm);
+}
+
+.insignias--dos .insignia__dato {
+  font-size: var(--t-xs);
+}
+
+/* Las insignias 11ª a 14ª entran en su turno, tras la 10ª (sin esto tomaban el retardo genérico de la 7ª en
+   adelante y aparecían antes que las demás). */
+.lamina.es-actual .insignias .insignia:nth-child(11) { --retardo-hijo: calc(var(--insignia-paso) * 10); }
+.lamina.es-actual .insignias .insignia:nth-child(12) { --retardo-hijo: calc(var(--insignia-paso) * 11); }
+.lamina.es-actual .insignias .insignia:nth-child(13) { --retardo-hijo: calc(var(--insignia-paso) * 12); }
+.lamina.es-actual .insignias .insignia:nth-child(14) { --retardo-hijo: calc(var(--insignia-paso) * 13); }
